@@ -127,7 +127,9 @@ import {
   hashString,
   stringToDoc
 } from "./chunk-4V7OWWZY.js";
-import "./chunk-2YOSLLWV.js";
+import {
+  generateUrl
+} from "./chunk-2YOSLLWV.js";
 import "./chunk-CM7GLUGD.js";
 import "./chunk-JAK2ACRK.js";
 import {
@@ -6622,7 +6624,10 @@ var DesignComponentsComponent = class _DesignComponentsComponent {
     /* istanbul ignore next */
     []
   ));
-  destinationBaseUrl = computed(() => (this.beforeContent() ?? this.afterContent())?.url ?? "", ...ngDevMode ? [{ debugName: "destinationBaseUrl" }] : (
+  destinationBaseUrl = computed(() => {
+    const pagePath = this.compareService.selectedPage();
+    return pagePath ? generateUrl(pagePath, "live") : "";
+  }, ...ngDevMode ? [{ debugName: "destinationBaseUrl" }] : (
     /* istanbul ignore next */
     []
   ));
@@ -7022,7 +7027,7 @@ var DesignComponentsComponent = class _DesignComponentsComponent {
   }], () => [], { beforeContent: [{ type: Input, args: [{ isSignal: true, alias: "beforeContent", required: false }] }], afterContent: [{ type: Input, args: [{ isSignal: true, alias: "afterContent", required: false }] }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(DesignComponentsComponent, { className: "DesignComponentsComponent", filePath: "src/app/components/compare/compare-problems/design-components/design-components.component.ts", lineNumber: 40 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(DesignComponentsComponent, { className: "DesignComponentsComponent", filePath: "src/app/components/compare/compare-problems/design-components/design-components.component.ts", lineNumber: 41 });
 })();
 
 // src/app/components/compare/compare-problems/compare-problems.component.ts
@@ -12218,4 +12223,4 @@ var CompareComponent = class _CompareComponent {
 export {
   CompareComponent
 };
-//# sourceMappingURL=chunk-I3F5AEHT.js.map
+//# sourceMappingURL=chunk-XT3FEARU.js.map
