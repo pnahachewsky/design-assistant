@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/utilities/html/normalizer.util.ts"],
+  "sourcesContent": ["export const SPACES = /[\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]/g;\n\nexport function normalizeText(text: string): string {\n  return text\n    .replace(/[\\u00AD\\u200B-\\u200D\\uFEFF]/g, '')\n    .replace(SPACES, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nexport function linkText(a: Element): string {\n  return normalizeText(a.textContent ?? '') || normalizeText(a.querySelector('img[alt]')?.getAttribute('alt') ?? '');\n}\n"],
+  "mappings": ";AAAO,IAAM,SAAS;AAEhB,SAAU,cAAc,MAAY;AACxC,SAAO,KACJ,QAAQ,gCAAgC,EAAE,EAC1C,QAAQ,QAAQ,GAAG,EACnB,QAAQ,QAAQ,GAAG,EACnB,KAAI;AACT;",
+  "names": []
+}
