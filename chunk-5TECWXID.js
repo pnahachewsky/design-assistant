@@ -12,14 +12,14 @@ import {
   PagePrompts,
   ProblemPrompts,
   SkillPrompts
-} from "./chunk-KKNNYKED.js";
+} from "./chunk-FTHYTTWG.js";
 import {
   CompareRenderedComponent,
   CompareSourceComponent
 } from "./chunk-AHVIE4W7.js";
 import {
   CompareLanguagesComponent
-} from "./chunk-GTDECCT4.js";
+} from "./chunk-PLY6MKPI.js";
 import "./chunk-HANVVF5P.js";
 import "./chunk-JTSO27RE.js";
 import {
@@ -29,13 +29,13 @@ import {
 import "./chunk-5FBSWY6W.js";
 import {
   CompareSelectComponent
-} from "./chunk-52YA56QG.js";
+} from "./chunk-QFUIRWYP.js";
 import {
   TableMetadataService
 } from "./chunk-4H7UWWQU.js";
 import {
   CompareService
-} from "./chunk-LSV3J6IV.js";
+} from "./chunk-OE6HVF5X.js";
 import {
   AI_ALERT_TRANSLATION_MODEL,
   AI_FREE_MODELS,
@@ -48,7 +48,7 @@ import {
   SkillPromptKey,
   ToolsPromptKey,
   ToolsPrompts
-} from "./chunk-7JY6QI7Z.js";
+} from "./chunk-O22XPJGC.js";
 import {
   Breadcrumb,
   BreadcrumbModule
@@ -14834,4 +14834,4 @@ var CompareComponent = class _CompareComponent {
 export {
   CompareComponent
 };
-//# sourceMappingURL=chunk-XMPHVPZ7.js.map
+//# sourceMappingURL=chunk-5TECWXID.js.map

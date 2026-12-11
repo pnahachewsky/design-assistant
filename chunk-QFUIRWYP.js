@@ -1,6 +1,6 @@
 import {
   CompareService
-} from "./chunk-LSV3J6IV.js";
+} from "./chunk-OE6HVF5X.js";
 import {
   SettingsUserComponent
 } from "./chunk-ABT75MJ5.js";
@@ -846,4 +846,4 @@ var CompareSelectComponent = class _CompareSelectComponent {
 export {
   CompareSelectComponent
 };
-//# sourceMappingURL=chunk-52YA56QG.js.map
+//# sourceMappingURL=chunk-QFUIRWYP.js.map

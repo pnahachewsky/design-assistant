@@ -8,12 +8,12 @@ import {
   persisted,
   rowsPerPageOptions,
   trackStuck
-} from "./chunk-J7HLXQHL.js";
+} from "./chunk-QIHXI5PZ.js";
 import {
   TableMetadataService
 } from "./chunk-4H7UWWQU.js";
-import "./chunk-LSV3J6IV.js";
-import "./chunk-7JY6QI7Z.js";
+import "./chunk-OE6HVF5X.js";
+import "./chunk-O22XPJGC.js";
 import {
   AddPagesComponent
 } from "./chunk-JELQHDA5.js";
@@ -1840,4 +1840,4 @@ var TableInventoryComponent = class _TableInventoryComponent {
 export {
   TableInventoryComponent
 };
-//# sourceMappingURL=chunk-W7SZTTHA.js.map
+//# sourceMappingURL=chunk-44MTVNFB.js.map

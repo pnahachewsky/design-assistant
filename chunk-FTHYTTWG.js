@@ -5,7 +5,7 @@ import {
   RoleKey,
   RubricKey,
   SkillPromptKey
-} from "./chunk-7JY6QI7Z.js";
+} from "./chunk-O22XPJGC.js";
 
 // src/app/common/prompts/problems.prompts.ts
 var ProblemPrompts = {
@@ -1221,4 +1221,4 @@ export {
   SkillPrompts,
   PagePrompts
 };
-//# sourceMappingURL=chunk-KKNNYKED.js.map
+//# sourceMappingURL=chunk-FTHYTTWG.js.map

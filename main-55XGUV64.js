@@ -7166,17 +7166,17 @@ var routes = [
       },
       {
         path: "old-inventory",
-        loadComponent: () => import("./chunk-PA5VIM3E.js").then((m) => m.InventoryComponent),
+        loadComponent: () => import("./chunk-TLVKXPOM.js").then((m) => m.InventoryComponent),
         title: "inventory._title"
       },
       {
         path: "inventory",
-        loadComponent: () => import("./chunk-W7SZTTHA.js").then((m) => m.TableInventoryComponent),
+        loadComponent: () => import("./chunk-44MTVNFB.js").then((m) => m.TableInventoryComponent),
         title: "inventory._title"
       },
       {
         path: "metadata",
-        loadComponent: () => import("./chunk-XZVOKIDH.js").then((m) => m.TableMetadataComponent),
+        loadComponent: () => import("./chunk-ORKHR2OW.js").then((m) => m.TableMetadataComponent),
         title: "metadata._title"
       },
       {
@@ -7186,19 +7186,19 @@ var routes = [
       },
       {
         path: "edit-pages",
-        loadComponent: () => import("./chunk-XMPHVPZ7.js").then((m) => m.CompareComponent),
+        loadComponent: () => import("./chunk-5TECWXID.js").then((m) => m.CompareComponent),
         title: "editPages._title",
         data: { mode: "ai" }
       },
       {
         path: "compare-pages",
-        loadComponent: () => import("./chunk-XMPHVPZ7.js").then((m) => m.CompareComponent),
+        loadComponent: () => import("./chunk-5TECWXID.js").then((m) => m.CompareComponent),
         title: "compare._title",
         data: { mode: "compare" }
       },
       {
         path: "compare-languages",
-        loadComponent: () => import("./chunk-JYIA7L4J.js").then((m) => m.CompareLanguagesComponent),
+        loadComponent: () => import("./chunk-VVVFZX6K.js").then((m) => m.CompareLanguagesComponent),
         title: "languages._title"
       }
     ]
@@ -7310,12 +7310,12 @@ var routes = [
       },
       {
         path: "prompt-editor",
-        loadComponent: () => import("./chunk-OHKSR2HZ.js").then((m) => m.PromptEditorComponent),
+        loadComponent: () => import("./chunk-MGY5H4NK.js").then((m) => m.PromptEditorComponent),
         title: "dev.prompts._title"
       },
       {
         path: "prompt-backup-editor",
-        loadComponent: () => import("./chunk-4R5OFAKZ.js").then((m) => m.PromptEditorBackupComponent),
+        loadComponent: () => import("./chunk-HVNFJ64N.js").then((m) => m.PromptEditorBackupComponent),
         title: "dev.prompts._title.backup"
       }
     ]
@@ -7368,4 +7368,4 @@ var appConfig = {
 
 // src/main.ts
 bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
-//# sourceMappingURL=main-PVPHWXLF.js.map
+//# sourceMappingURL=main-55XGUV64.js.map

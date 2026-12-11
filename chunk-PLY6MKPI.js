@@ -6,16 +6,16 @@ import {
 } from "./chunk-JTSO27RE.js";
 import {
   CompareSelectComponent
-} from "./chunk-52YA56QG.js";
+} from "./chunk-QFUIRWYP.js";
 import {
   CompareService
-} from "./chunk-LSV3J6IV.js";
+} from "./chunk-OE6HVF5X.js";
 import {
   AI_PAID_MODELS,
   OpenRouterService,
   ToolsPromptKey,
   ToolsPrompts
-} from "./chunk-7JY6QI7Z.js";
+} from "./chunk-O22XPJGC.js";
 import {
   Tab,
   TabList,
@@ -4037,4 +4037,4 @@ var CompareLanguagesComponent = class _CompareLanguagesComponent {
 export {
   CompareLanguagesComponent
 };
-//# sourceMappingURL=chunk-GTDECCT4.js.map
+//# sourceMappingURL=chunk-PLY6MKPI.js.map
