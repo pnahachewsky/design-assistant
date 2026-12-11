@@ -7794,7 +7794,7 @@ var TopicPageGeneratorService = class _TopicPageGeneratorService {
     const allowSocial = this.isHighLevelTopicPage(plan);
     const allowContributor = this.shouldIncludeContributor(plan);
     const inlineSocial = featureItems.length === 2 && allowSocial && !allowContributor;
-    const features = this.featuresHtml(featureItems, language, source, inlineSocial);
+    const features = this.featuresHtml(featureItems, language, source, inlineSocial, plan.rootUrl);
     const footer = this.topicFooterHtml(language, allowContributor, allowSocial && !inlineSocial);
     const hasAlerts = !!alerts.trim();
     const showHeroImage = plan.includeHeroImage !== false && !hasAlerts;
@@ -7809,7 +7809,7 @@ var TopicPageGeneratorService = class _TopicPageGeneratorService {
       this.indent(intro, 8),
       "      </div>",
       "    </div>",
-      showHeroImage ? this.indent(this.heroImageHtml(), 4) : "",
+      showHeroImage ? this.indent(this.heroImageHtml(source), 4) : "",
       "  </div>",
       "</div>",
       mostRequested,
@@ -7876,10 +7876,10 @@ ${this.indent(body, 2)}
       "</div>"
     ].join("\n");
   }
-  featuresHtml(items, language, source, inlineSocial) {
+  featuresHtml(items, language, source, inlineSocial, baseUrl) {
     if (!items.length)
       return "";
-    const imageByUrl = this.featureImageMap(source);
+    const imageByUrl = this.featureImageMap(source, baseUrl);
     if (items.length === 1) {
       return [
         '<div class="container">',
@@ -7967,22 +7967,44 @@ ${this.indent(body, 2)}
     return `<p ${MISSING_DOORMAT_DESCRIPTION_PLACEHOLDER_ATTRIBUTE}="${MISSING_FEATURE_DESCRIPTION_PLACEHOLDER_VALUE}">${this.escapeHtml(this.translate.instant(MISSING_DOORMAT_DESCRIPTION_PLACEHOLDER_KEY))}</p>`;
   }
   featureImageHtml(item, imageByUrl, thumbnail) {
-    const source = imageByUrl.get(this.normalizeUrl(item.url)) || "https://dummyimage.com/360x203/000000/FFFFFF.png";
-    return `<img src="${this.escapeAttribute(source)}" alt=""${thumbnail ? ' class="thumbnail"' : ""}>`;
+    const existingImage = imageByUrl.get(this.normalizeUrl(item.url));
+    const image = existingImage ?? { src: "https://dummyimage.com/360x203/000000/FFFFFF.png", alt: "" };
+    return `<img src="${this.escapeAttribute(image.src)}" alt="${this.escapeAttribute(image.alt)}"${thumbnail ? ' class="thumbnail"' : ""}>`;
   }
-  featureImageMap(source) {
+  featureImageMap(source, baseUrl) {
     const images = /* @__PURE__ */ new Map();
-    source.querySelectorAll(".gc-features a[href]").forEach((link) => {
-      const image = link.closest(".well, .row, div")?.querySelector("img[src]");
+    const features = this.findFeaturesContainer(source);
+    if (!features)
+      return images;
+    features.querySelectorAll("a[href]").forEach((link) => {
+      const container = link.closest("div");
+      const image = container?.querySelector("img[src]") ?? link.closest("section")?.querySelector("img[src]");
       const href = link.getAttribute("href");
       const src = image?.getAttribute("src");
-      if (href && src)
-        images.set(this.normalizeUrl(href), src);
+      if (!href || !image || !src)
+        return;
+      try {
+        images.set(this.normalizeUrl(new URL(href, baseUrl).href), { src, alt: image.getAttribute("alt") ?? "" });
+      } catch (e) {
+      }
     });
     return images;
   }
-  heroImageHtml() {
-    return ['<div class="col-md-6 hidden-sm hidden-xs">', '  <img src="https://dummyimage.com/520x200/000000/FFFFFF.png" alt="" class="img-responsive pull-right mrgn-tp-lg">', "</div>"].join("\n");
+  findFeaturesContainer(source) {
+    const current = source.querySelector("section.gc-features");
+    if (current)
+      return current;
+    const heading = Array.from(source.querySelectorAll("h2")).find((item) => /^(features|caractéristiques)$/i.test(item.textContent?.trim() ?? ""));
+    return heading?.closest("section") ?? null;
+  }
+  heroImageHtml(source) {
+    const existingImage = source.querySelector("main .row > .col-md-6.hidden-sm.hidden-xs img[src], main img.img-responsive.pull-right.mrgn-tp-lg[src]");
+    const image = existingImage ? { src: existingImage.getAttribute("src") ?? "", alt: existingImage.getAttribute("alt") ?? "" } : { src: "https://dummyimage.com/520x200/000000/FFFFFF.png", alt: "" };
+    return [
+      '<div class="col-md-6 hidden-sm hidden-xs">',
+      `  <img src="${this.escapeAttribute(image.src)}" alt="${this.escapeAttribute(image.alt)}" class="img-responsive pull-right mrgn-tp-lg">`,
+      "</div>"
+    ].join("\n");
   }
   socialFeatureColumn(language) {
     return ['<div class="col-lg-4 col-sm-6">', this.indent(this.socialMediaHtml(language), 2), "</div>"].join("\n");
@@ -14806,4 +14828,4 @@ var CompareComponent = class _CompareComponent {
 export {
   CompareComponent
 };
-//# sourceMappingURL=chunk-MFCO2VMR.js.map
+//# sourceMappingURL=chunk-46U2YFKQ.js.map

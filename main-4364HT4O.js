@@ -7186,13 +7186,13 @@ var routes = [
       },
       {
         path: "edit-pages",
-        loadComponent: () => import("./chunk-MFCO2VMR.js").then((m) => m.CompareComponent),
+        loadComponent: () => import("./chunk-46U2YFKQ.js").then((m) => m.CompareComponent),
         title: "editPages._title",
         data: { mode: "ai" }
       },
       {
         path: "compare-pages",
-        loadComponent: () => import("./chunk-MFCO2VMR.js").then((m) => m.CompareComponent),
+        loadComponent: () => import("./chunk-46U2YFKQ.js").then((m) => m.CompareComponent),
         title: "compare._title",
         data: { mode: "compare" }
       },
@@ -7368,4 +7368,4 @@ var appConfig = {
 
 // src/main.ts
 bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
-//# sourceMappingURL=main-6KWGKUNM.js.map
+//# sourceMappingURL=main-4364HT4O.js.map
