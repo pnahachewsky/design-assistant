@@ -468,7 +468,7 @@ var CompareSelectComponent = class _CompareSelectComponent {
         this.compareService.modifiedHtml.set(void 0);
         const versionsToCheck = this.projectCache.getVersionsToCheck(path);
         const availabilityCheck = this.updateAvailableVersions(path, versionsToCheck);
-        if (this.versionsToShow() === 2)
+        if (this.versionsToShow() === 0)
           yield availabilityCheck;
         else
           void availabilityCheck;
@@ -846,4 +846,4 @@ var CompareSelectComponent = class _CompareSelectComponent {
 export {
   CompareSelectComponent
 };
-//# sourceMappingURL=chunk-QJLCZN3Z.js.map
+//# sourceMappingURL=chunk-UY2VU4RL.js.map

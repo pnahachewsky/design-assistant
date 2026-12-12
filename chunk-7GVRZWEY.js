@@ -6,7 +6,7 @@ import {
 } from "./chunk-JTSO27RE.js";
 import {
   CompareSelectComponent
-} from "./chunk-QJLCZN3Z.js";
+} from "./chunk-UY2VU4RL.js";
 import {
   CompareService
 } from "./chunk-VESEH657.js";
@@ -4037,4 +4037,4 @@ var CompareLanguagesComponent = class _CompareLanguagesComponent {
 export {
   CompareLanguagesComponent
 };
-//# sourceMappingURL=chunk-EKYHGJTD.js.map
+//# sourceMappingURL=chunk-7GVRZWEY.js.map

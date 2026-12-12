@@ -1,6 +1,6 @@
 import {
   CompareSelectComponent
-} from "./chunk-QJLCZN3Z.js";
+} from "./chunk-UY2VU4RL.js";
 import {
   ColumnVisibility,
   MenuPageActionsComponent,
@@ -2318,4 +2318,4 @@ var TableMetadataComponent = class _TableMetadataComponent {
 export {
   TableMetadataComponent
 };
-//# sourceMappingURL=chunk-4MGMITKT.js.map
+//# sourceMappingURL=chunk-KDOBVLZE.js.map

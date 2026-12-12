@@ -23,7 +23,7 @@ import {
 } from "./chunk-DJTN5SJR.js";
 import {
   CompareLanguagesComponent
-} from "./chunk-EKYHGJTD.js";
+} from "./chunk-7GVRZWEY.js";
 import "./chunk-HANVVF5P.js";
 import "./chunk-JTSO27RE.js";
 import {
@@ -33,7 +33,7 @@ import {
 import "./chunk-5FBSWY6W.js";
 import {
   CompareSelectComponent
-} from "./chunk-QJLCZN3Z.js";
+} from "./chunk-UY2VU4RL.js";
 import {
   TableMetadataService
 } from "./chunk-KPBAK2XW.js";
@@ -3269,7 +3269,7 @@ var DoormatService = class _DoormatService {
   }], null, null);
 })();
 
-// src/app/utilities/html/introduction.util.ts
+// src/app/utilities/html/extract-introduction.util.ts
 var INTRODUCTION_BOUNDARY_SELECTOR = ["h2", ".gc-most-requested", "section.gc-srvinfo", ".gc-features", "nav.gc-subway"].join(", ");
 var INTRODUCTION_EXCLUSION_SELECTOR = [
   "nav",
@@ -7480,10 +7480,8 @@ var CompareProblemsComponent = class _CompareProblemsComponent {
 // src/app/services/topic-ia.service.ts
 var TopicIaService = class _TopicIaService {
   fetchService = inject(FetchService);
+  updService = inject(UpdService);
   cache = /* @__PURE__ */ new Map();
-  visitsByUrl = /* @__PURE__ */ new Map();
-  visitsByPath = /* @__PURE__ */ new Map();
-  visitsLoadPromise;
   skipFormsAndPubs = /* @__PURE__ */ new Set([
     "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms.html",
     "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires.html",
@@ -7498,7 +7496,8 @@ var TopicIaService = class _TopicIaService {
       options?.onStart?.(state.total);
       try {
         const tree = yield this.buildIaTreeInternal([normalizedRoot], depth + 1, void 0, state, brokenLinks, options);
-        yield this.ensureVisitsLoaded();
+        if (!this.updService.hasData())
+          yield this.updService.fetchData();
         this.applyVisits(tree);
         const result = {
           rootUrl: normalizedRoot,
@@ -7507,7 +7506,7 @@ var TopicIaService = class _TopicIaService {
           breadcrumb: state.rootBreadcrumb,
           brokenLinks,
           suggestedSections: this.buildSuggestedSections(tree),
-          visitsLoaded: this.visitsByUrl.size > 0,
+          visitsLoaded: this.updService.hasData(),
           crawledAt: (/* @__PURE__ */ new Date()).toISOString()
         };
         this.cache.set(normalizedRoot, result);
@@ -7633,39 +7632,6 @@ var TopicIaService = class _TopicIaService {
       return null;
     }
   }
-  ensureVisitsLoaded() {
-    this.visitsLoadPromise ??= this.loadVisits();
-    return this.visitsLoadPromise;
-  }
-  loadVisits() {
-    return __async(this, null, function* () {
-      try {
-        const response = yield fetch(new URL("visits-urls.json", document.baseURI).toString());
-        if (!response.ok)
-          return;
-        const entries = yield response.json();
-        if (!Array.isArray(entries))
-          return;
-        for (const entry of entries) {
-          if (!entry || typeof entry !== "object")
-            continue;
-          const typed = entry;
-          if (typeof typed.url !== "string")
-            continue;
-          const visits = typeof typed.visits === "number" ? Math.round(typed.visits) : typeof typed.visits === "string" ? this.parseVisits(typed.visits) : null;
-          if (visits === null)
-            continue;
-          const url = /^https?:\/\//i.test(typed.url) ? typed.url : `https://${typed.url.replace(/^\/+/, "")}`;
-          const normalized = this.normalizeUrl(url);
-          this.visitsByUrl.set(normalized, visits);
-          const path = this.normalizedPath(url);
-          if (path)
-            this.visitsByPath.set(path, visits);
-        }
-      } catch (e) {
-      }
-    });
-  }
   applyVisits(nodes) {
     for (const node of nodes) {
       const visits = this.getVisits(node.data?.url);
@@ -7715,22 +7681,8 @@ var TopicIaService = class _TopicIaService {
   getVisits(url) {
     if (!url)
       return null;
-    const byUrl = this.visitsByUrl.get(this.normalizeUrl(url));
-    if (byUrl !== void 0)
-      return byUrl;
-    const path = this.normalizedPath(url);
-    return path ? this.visitsByPath.get(path) ?? null : null;
-  }
-  normalizedPath(url) {
-    try {
-      return decodeURIComponent(new URL(this.normalizeUrl(url)).pathname).replace(/\/$/, "").toLowerCase();
-    } catch (e) {
-      return null;
-    }
-  }
-  parseVisits(value) {
-    const parsed = Number(value.replace(/[^\d.]/g, ""));
-    return Number.isFinite(parsed) ? Math.round(parsed) : null;
+    const visits = this.updService.findVisitsByUrl(this.normalizeUrl(url).replace(/^https?:\/\//i, ""));
+    return visits >= 0 ? visits : null;
   }
   normalizeUrl(url) {
     try {
@@ -9232,7 +9184,7 @@ var TopicIaComponent = class _TopicIaComponent {
     /* istanbul ignore next */
     []
   ));
-  includeHeroImage = signal(true, ...ngDevMode ? [{ debugName: "includeHeroImage" }] : (
+  includeHeroImage = signal(false, ...ngDevMode ? [{ debugName: "includeHeroImage" }] : (
     /* istanbul ignore next */
     []
   ));
@@ -9622,7 +9574,7 @@ var TopicIaComponent = class _TopicIaComponent {
       this.currentSections = /* @__PURE__ */ new Map();
       this.detectedLevels = /* @__PURE__ */ new Map();
       this.existingTopicPage.set(false);
-      this.includeHeroImage.set(true);
+      this.includeHeroImage.set(false);
       return;
     }
     this.depth = plan.depth;
@@ -14661,8 +14613,11 @@ var CompareComponent = class _CompareComponent {
       const currentAfter = this.compareService.modifiedHtml() ?? before;
       if (!path || !before || !currentAfter)
         return;
-      const generatedAfter = __spreadProps(__spreadValues({}, currentAfter), {
-        html: yield this.htmlNormalization.formatHtml(html),
+      const normalized = yield this.htmlNormalization.normalizeHTML(html, "string");
+      const generatedAfter = __spreadProps(__spreadValues(__spreadValues({}, currentAfter), normalized), {
+        html: normalized?.html ?? (yield this.htmlNormalization.formatHtml(html)),
+        url: currentAfter.url,
+        version: currentAfter.version,
         edited: true
       });
       this.projectCache.updatePageEdit(path, before, currentAfter, before, generatedAfter);
@@ -14896,4 +14851,4 @@ var CompareComponent = class _CompareComponent {
 export {
   CompareComponent
 };
-//# sourceMappingURL=chunk-JNLTFBCR.js.map
+//# sourceMappingURL=chunk-EXCHFTP5.js.map

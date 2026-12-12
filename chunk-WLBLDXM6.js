@@ -1,9 +1,9 @@
 import {
   CompareLanguagesComponent
-} from "./chunk-EKYHGJTD.js";
+} from "./chunk-7GVRZWEY.js";
 import "./chunk-HANVVF5P.js";
 import "./chunk-JTSO27RE.js";
-import "./chunk-QJLCZN3Z.js";
+import "./chunk-UY2VU4RL.js";
 import "./chunk-VESEH657.js";
 import "./chunk-G64LW774.js";
 import "./chunk-FYJ4ZMBO.js";
@@ -54,4 +54,4 @@ import "./chunk-YCXP4XZS.js";
 export {
   CompareLanguagesComponent
 };
-//# sourceMappingURL=chunk-CEHSAPX4.js.map
+//# sourceMappingURL=chunk-WLBLDXM6.js.map
