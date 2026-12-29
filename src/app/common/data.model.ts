@@ -141,6 +141,25 @@ export interface AlertIssuesTranslationData {
   issues: AlertIssueTranslationData[];
 }
 
+export interface HeadingIssuesReport {
+  analyzedHtmlHash: string;
+  ai?: { batches: number; failed: number; partial?: number; rejectedFindings?: number; models: string[]; analyzedAt: string };
+  count: number;
+  categories: { category: string; severity: string }[];
+  severity: string;
+  findings: {
+    include?: boolean;
+    category: string;
+    severity: string;
+    guidance: string;
+    ai?: { evidence: string; recommendation: string };
+    params: Record<string, string | number>;
+    heading?: { index: number; level: number; text: string };
+    levels?: { level: number; count: number }[];
+    depth?: number;
+  }[];
+}
+
 export interface AlertIssuesReport {
   analyzedHtmlHash: string;
   analyzedAt: string;
@@ -306,8 +325,8 @@ export interface TreeNodeData {
   metadataReview?: MetadataReview;
   // Persisted issue-analysis reports
   issueReports?: {
-    en?: { alerts?: AlertIssuesReport; doormats?: DoormatIssuesReport };
-    fr?: { alerts?: AlertIssuesReport; doormats?: DoormatIssuesReport };
+    en?: { alerts?: AlertIssuesReport; doormats?: DoormatIssuesReport; headings?: HeadingIssuesReport };
+    fr?: { alerts?: AlertIssuesReport; doormats?: DoormatIssuesReport; headings?: HeadingIssuesReport };
   };
   // Persisted template-planning workflows shared by both languages
   templatePlans?: {

@@ -23,6 +23,7 @@ import { STOP_WORDS } from '../common/url-word-exclusions.config';
 import { FlattenedTreeNode } from '../common/data-patch.model';
 import {
   AlertIssuesReport,
+  HeadingIssuesReport,
   DoormatIssuesReport,
   GitHubRepo,
   GitHubUser,
@@ -410,6 +411,20 @@ export class ProjectStateService {
     }));
   }
 
+  public getHeadingIssuesReport(path: string): HeadingIssuesReport | null {
+    const match = this.findNodeAndLanguageByPath(path);
+    return match?.node.data?.issueReports?.[match.lang]?.headings ?? null;
+  }
+
+  public setHeadingIssuesReport(path: string, report: HeadingIssuesReport): boolean {
+    const match = this.findNodeAndLanguageByPath(path);
+    if (!match?.node.data) return false;
+    const reports = (match.node.data.issueReports ??= {});
+    (reports[match.lang] ??= {}).headings = report;
+    this.project.update((project) => ({ ...project, projectData: [...project.projectData], lastModified: new Date() }));
+    return true;
+  }
+
   public getAlertIssuesReport(path: string): AlertIssuesReport | null {
     const match = this.findNodeAndLanguageByPath(path);
     const report = match?.node.data?.issueReports?.[match.lang]?.alerts;
@@ -513,11 +528,11 @@ export class ProjectStateService {
     return true;
   }
 
-  public clearIssueReport(path: string, reportType: 'alerts' | 'doormats'): boolean {
+  public clearIssueReport(path: string, reportType: 'alerts' | 'doormats' | 'headings'): boolean {
     return this.clearIssueReports([path], reportType);
   }
 
-  public clearIssueReports(paths: string[], reportType: 'alerts' | 'doormats'): boolean {
+  public clearIssueReports(paths: string[], reportType: 'alerts' | 'doormats' | 'headings'): boolean {
     let cleared = false;
     for (const path of paths) {
       const match = this.findNodeAndLanguageByPath(path);

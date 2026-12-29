@@ -1,13 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { marker } from '@colsen1991/ngx-translate-extract-marker';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
 import { ChipModule } from 'primeng/chip';
 import { MessageModule } from 'primeng/message';
 import { TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
 
 import { AlertsComponent } from './alerts/alerts.component';
 import { DoormatsComponent } from './doormats/doormats.component';
@@ -17,7 +20,9 @@ import { CompareService } from '../../../../views/tasks/compare-versions/compare
 import { AlertService } from './alerts/alert.service';
 import { DoormatAnalysisService } from './doormats/doormat-analysis.service';
 import { DoormatService } from './doormats/doormat.service';
+import { HeadingAnalysisService } from './headings/heading-analysis.service';
 
+import { hashString } from '../../../../utilities/html/hash.util';
 import { generateUrl } from '../../../../utilities/html/link.util';
 
 import { ALERT_SEVERITY_RANK, AlertGuidanceState, computeAlertCategories, computeAlertMaxSeverity, getAlertCategoryI18nKey } from './alerts/alert.config';
@@ -26,7 +31,7 @@ import { computeDoormatMaxSeverity, DOORMAT_SEVERITY_RANK, DoormatFinding, Doorm
 import { coerceInteractiveResultLeadIns, getReportableAlertsFromHtml } from './alerts/alert-reportable.utils';
 
 interface GuidanceRow {
-  id: 'alerts' | 'doormats';
+  id: 'alerts' | 'doormats' | 'headings';
   order: number;
   componentKey: string;
   guidanceUrl: string;
@@ -34,7 +39,7 @@ interface GuidanceRow {
 
 @Component({
   selector: 'aida-design-components',
-  imports: [CommonModule, TranslatePipe, ButtonModule, ChipModule, MessageModule, TableModule, AlertsComponent, DoormatsComponent],
+  imports: [CommonModule, FormsModule, TranslatePipe, ButtonModule, CheckboxModule, ChipModule, MessageModule, TableModule, TooltipModule, AlertsComponent, DoormatsComponent],
   templateUrl: './design-components.component.html',
   styleUrl: './design-components.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +60,21 @@ export class DesignComponentsComponent {
     return pagePath ? generateUrl(pagePath, 'live') : '';
   });
   protected readonly doormatAnalysis = computed(() => this.doormatService.analyze(this.sourceHtml()));
+  protected readonly headingAnalysis = inject(HeadingAnalysisService);
+  protected readonly headingReport = computed(() => this.headingAnalysis.getReport(this.compareService.selectedPage()));
+  protected readonly headingSummary = computed(() => {
+    const report = this.headingReport();
+    const findings = report?.findings ?? [];
+    const ai = findings.filter((finding) => finding.ai).length;
+    const total = findings.length;
+    const selected = findings.filter((finding) => finding.include !== false).length;
+    return { count: report?.count ?? 0, ai, local: total - ai, total, selected, partial: selected > 0 && selected < total };
+  });
+  protected readonly headingProgress = computed(() => this.headingAnalysis.getProgress(this.compareService.selectedPage()));
+  protected readonly headingReportStale = computed(() => {
+    const report = this.headingReport();
+    return !!report && report.analyzedHtmlHash !== hashString(this.sourceHtml());
+  });
   protected readonly doormatCategories = computed(() => {
     const bestSeverity = new Map<DoormatFinding['issueId'], DoormatFinding['severity']>();
     for (const finding of this.doormatState().findings) {
@@ -89,17 +109,27 @@ export class DesignComponentsComponent {
         guidanceUrl: 'https://wet-boew.github.io/GCWeb/templates/topic/topic-en.html',
       });
     }
+    if (html.trim()) {
+      rows.push({
+        id: 'headings',
+        order: rows.length + 1,
+        componentKey: 'aiPrompt.page.headings',
+        guidanceUrl: 'https://design.cra-arc.alpha.canada.ca/en/design-systems/gcweb/headings-titles/index.html',
+      });
+    }
     return rows;
   });
 
   protected selectedRows: GuidanceRow[] = [];
+  protected readonly trackComponent = (_index: number, row: GuidanceRow) => row.id;
+  protected readonly trackFinding = (index: number) => index;
   protected expandedRows: Record<string, boolean> = {};
   protected alertSelectAll = true;
   protected readonly alertState = signal<AlertGuidanceState>({ categories: [], maxSeverity: null, loading: false, error: false, hasAnalysis: false });
   protected readonly doormatState = signal<DoormatGuidanceState>({ findings: [], loading: false, error: false, hasAnalysis: false, isCurrent: false });
-  protected readonly analysisTriggers = signal<Record<GuidanceRow['id'], number>>({ alerts: 0, doormats: 0 });
-  protected readonly analysisSuppressed = signal<Record<GuidanceRow['id'], boolean>>({ alerts: false, doormats: false });
-  protected readonly effectiveAnalysisTriggers = computed<Record<GuidanceRow['id'], number>>(() => {
+  protected readonly analysisTriggers = signal({ alerts: 0, doormats: 0 });
+  protected readonly analysisSuppressed = signal({ alerts: false, doormats: false });
+  protected readonly effectiveAnalysisTriggers = computed(() => {
     const triggers = this.analysisTriggers();
     const suppressed = this.analysisSuppressed();
     return {
@@ -163,18 +193,23 @@ export class DesignComponentsComponent {
         this.expandedRows = {};
         return;
       }
-      if (this.selectionSourceHtml !== sourceHtml) {
-        this.selectionSourceHtml = sourceHtml;
-        this.selectedRows = [...rows];
-      } else {
-        const selectedIds = new Set(this.selectedRows.map((row) => row.id));
-        this.selectedRows = rows.filter((row) => selectedIds.has(row.id));
-      }
+      const sourceChanged = this.selectionSourceHtml !== sourceHtml;
+      this.selectionSourceHtml = sourceHtml;
+      const selectedIds = new Set(this.selectedRows.map((row) => row.id));
+      const { selected, total } = this.headingSummary();
+      this.selectedRows = rows.filter((row) => {
+        if (row.id === 'headings' && total) return selected === total;
+        return sourceChanged || selectedIds.has(row.id);
+      });
       this.alertSelectAll = this.selectedRows.some((row) => row.id === 'alerts');
     });
   }
 
   protected onSelectionChange(rows: GuidanceRow[]): void {
+    const include = rows.some((row) => row.id === 'headings');
+    if (include !== this.selectedRows.some((row) => row.id === 'headings')) {
+      this.headingAnalysis.setIncluded(this.compareService.selectedPage(), include);
+    }
     this.selectedRows = rows;
     this.alertSelectAll = rows.some((row) => row.id === 'alerts');
   }
@@ -184,7 +219,7 @@ export class DesignComponentsComponent {
     const nextState = { ...state, categories: sortedCategories };
     const hasIssues = sortedCategories.length > 0;
     if (!this.previouslyHadAlertIssues && hasIssues && !this.selectedRows.some((row) => row.id === 'alerts')) {
-      this.selectedRows = [...this.rows()];
+      this.selectedRows = this.rows().filter((row) => row.id === 'alerts' || this.selectedRows.some((selected) => selected.id === row.id));
       this.alertSelectAll = true;
     }
     this.previouslyHadAlertIssues = hasIssues;
@@ -213,7 +248,16 @@ export class DesignComponentsComponent {
     this.expandedRows = {};
   }
 
+  protected analyzeHeadings(force = true): void {
+    void this.headingAnalysis.analyze(this.compareService.selectedPage(), this.sourceHtml(), this.compareService.selectedModel(), force);
+  }
+
+  protected clearHeadings(): void {
+    void this.headingAnalysis.clear(this.compareService.selectedPage());
+  }
+
   private triggerAnalysis(reportId: GuidanceRow['id']): void {
+    if (reportId === 'headings') return this.analyzeHeadings(false);
     this.analysisSuppressed.update((suppressed) => ({ ...suppressed, [reportId]: false }));
     this.analysisTriggers.update((triggers) => ({ ...triggers, [reportId]: triggers[reportId] + 1 }));
   }
@@ -232,6 +276,11 @@ export class DesignComponentsComponent {
   }
 
   protected healthStatus(row: GuidanceRow): string {
+    if (row.id === 'headings') {
+      const report = this.headingReport();
+      if (!report || (report.ai?.failed && !report.findings.length)) return 'unknown';
+      return report.severity;
+    }
     if (row.id === 'doormats') {
       if (!this.doormatState().hasAnalysis || this.doormatState().error) return 'unknown';
       const maximum = computeDoormatMaxSeverity(this.doormatState().findings);

@@ -72,6 +72,7 @@ export enum PagePromptKey {
 export enum ProblemsPromptKey {
   AlertsProblems = 'aiPrompt.problem.alertsProblems',
   DoormatIssues = 'aiPrompt.problem.doormatIssues',
+  HeadingIssues = 'aiPrompt.problem.headingIssues',
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -119,4 +120,5 @@ function markForTranslation() {
 
   marker('aiPrompt.problem.alertsProblems');
   marker('aiPrompt.problem.doormatIssues');
+  marker('aiPrompt.problem.headingIssues');
 }

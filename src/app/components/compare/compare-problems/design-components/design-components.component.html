@@ -1,7 +1,8 @@
 @if (rows().length) {
   <p-table
-    [(selection)]="selectedRows"
     [expandedRowKeys]="expandedRows"
+    [rowTrackBy]="trackComponent"
+    [selection]="selectedRows"
     [value]="rows()"
     (onRowExpand)="onRowExpand($event)"
     (selectionChange)="onSelectionChange($event)"
@@ -37,7 +38,20 @@
             <i [ngClass]="{ 'pi-chevron-down': expanded, 'pi-chevron-right': !expanded }" class="pi" aria-hidden="true"></i>
           </button>
         </td>
-        <td class="checkbox-col"><p-tableCheckbox [value]="row" /></td>
+        <td class="checkbox-col">
+          @if (row.id === 'headings' && headingSummary().total) {
+            <p-checkbox
+              [ariaLabel]="'problems.headings.selectAll' | translate"
+              [binary]="true"
+              [indeterminate]="headingSummary().partial"
+              [ngModel]="headingSummary().selected === headingSummary().total"
+              (click)="$event.stopPropagation()"
+              (ngModelChange)="headingAnalysis.setIncluded(compareService.selectedPage(), $event)"
+            />
+          } @else {
+            <p-tableCheckbox [value]="row" />
+          }
+        </td>
         <td>{{ row.order }}</td>
         <td>
           <a [href]="row.guidanceUrl" rel="noopener noreferrer" target="_blank">{{ row.componentKey | translate }}</a>
@@ -50,6 +64,18 @@
             <span><i class="pi pi-spinner pi-spin" aria-hidden="true"></i> {{ (row.id === 'alerts' ? 'problems.components.analyzing' : 'problems.components.analyzingDoormats') | translate }}</span>
           } @else if ((row.id === 'alerts' && alertState().error) || (row.id === 'doormats' && doormatState().error)) {
             <span class="text-danger">{{ 'problems.components.aiError' | translate }}</span>
+          } @else if (row.id === 'headings' && headingProgress()) {
+            <span role="status"><i class="pi pi-spinner pi-spin" aria-hidden="true"></i> {{ 'problems.headings.progress' | translate: headingProgress() }}</span>
+          } @else if (row.id === 'headings' && !headingReport()) {
+            <span class="muted">{{ 'problems.headings.expand' | translate }}</span>
+          } @else if (row.id === 'headings') {
+            <div class="chip-list">
+              @for (category of headingReport()?.categories; track category.category) {
+                <p-chip [label]="category.category | translate" [styleClass]="'chip ' + severityChip(category.severity)" />
+              } @empty {
+                <span class="muted">{{ (headingReport()?.ai?.failed ? 'problems.components.aiError' : 'problems.components.noPainPoints') | translate }}</span>
+              }
+            </div>
           } @else if (row.id === 'alerts' && alertState().categories.length) {
             <div class="chip-list">
               @for (category of alertState().categories; track category.label) {
@@ -77,7 +103,98 @@
       <tr>
         <td colspan="6">
           <div class="p-3">
-            @if (row.id === 'alerts') {
+            @if (row.id === 'headings') {
+              @if (!headingProgress() && headingReport(); as report) {
+                @if (headingReportStale()) {
+                  <p-message [text]="'problems.headings.stale' | translate" severity="warn" />
+                }
+                <p class="mt-0">{{ 'problems.headings.summary' | translate: headingSummary() }}</p>
+                @if (!report.ai) {
+                  <p-message [text]="'problems.headings.localOnly' | translate" severity="info" />
+                } @else if (report.ai.rejectedFindings) {
+                  <p-message [text]="'problems.headings.validation' | translate: report.ai" severity="warn" />
+                } @else if (report.ai.failed) {
+                  <p-message [text]="'problems.headings.incomplete' | translate: { failed: report.ai.failed, total: report.ai.batches }" severity="warn" />
+                } @else if (!report.ai.batches) {
+                  <p-message [text]="'problems.headings.noSections' | translate" severity="info" />
+                }
+                @if (report.findings.length) {
+                  <p-table [paginator]="report.findings.length > 15" [rows]="15" [rowTrackBy]="trackFinding" [value]="report.findings" styleClass="p-datatable-sm">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th class="checkbox-col">{{ 'problems.headings.select' | translate }}</th>
+                        <th>{{ 'problems.alerts.severity' | translate }}</th>
+                        <th>{{ 'problems.headings.location' | translate }}</th>
+                        <th>{{ 'problems.alerts.category' | translate }}</th>
+                        <th>{{ 'problems.alerts.recommendation' | translate }}</th>
+                      </tr>
+                    </ng-template>
+                    <ng-template let-finding pTemplate="body">
+                      <tr>
+                        <td class="checkbox-col">
+                          <p-checkbox
+                            [ariaLabel]="('problems.headings.select' | translate) + ' ' + (finding.category | translate) + ' ' + (finding.heading?.text || finding.depth || '')"
+                            [binary]="true"
+                            [ngModel]="finding.include !== false"
+                            (ngModelChange)="headingAnalysis.setIncluded(compareService.selectedPage(), $event, finding)"
+                          />
+                        </td>
+                        <td>
+                          <span [ngClass]="severityChip(finding.severity)" class="chip">{{ 'problems.components.health.' + finding.severity | translate }}</span>
+                        </td>
+                        <td>
+                          @if (finding.levels) {
+                            <details>
+                              <summary class="cursor-pointer">
+                                <strong>{{ finding.heading.text }} ({{ finding.params.count }})</strong>
+                              </summary>
+                              <ul class="my-1 pl-4">
+                                @for (group of finding.levels; track group.level) {
+                                  <li>H{{ group.level }} · {{ 'problems.headings.count' | translate: { count: group.count } }}</li>
+                                }
+                              </ul>
+                            </details>
+                          } @else if (finding.depth) {
+                            <strong>H{{ finding.depth }}</strong> · {{ 'problems.headings.count' | translate: finding.params }}
+                          } @else if (finding.heading; as heading) {
+                            <strong>#{{ heading.index }} · H{{ heading.level }}</strong> {{ heading.text }}
+                          } @else {
+                            {{ 'problems.headings.page' | translate }}
+                          }
+                        </td>
+                        <td>
+                          @if (finding.ai) {
+                            @let sourceLabel = 'problems.headings.assisted' | translate;
+                            <span [attr.aria-label]="sourceLabel" [pTooltip]="sourceLabel" class="material-icons heading-ai-icon" role="img" tooltipPosition="top">smart_toy</span>
+                          }
+                          {{ finding.category | translate }}
+                        </td>
+                        <td>
+                          @if (finding.ai; as ai) {
+                            <div class="mb-1">{{ ai.evidence }}</div>
+                            <strong>{{ ai.recommendation }}</strong>
+                          } @else {
+                            {{ finding.guidance | translate: finding.params }}
+                          }
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                }
+              }
+              <div class="flex justify-content-end gap-2 mt-3">
+                @if (headingReport()) {
+                  <p-button [disabled]="!!headingProgress()" [label]="'problems.clearResults' | translate" (click)="clearHeadings()" icon="pi pi-trash" severity="secondary" />
+                }
+                <p-button
+                  [disabled]="!!headingProgress()"
+                  [label]="(headingReport() ? 'problems.alerts.reanalyze' : 'problems.headings.analyze') | translate"
+                  [severity]="!headingReport() || headingReportStale() ? 'primary' : 'secondary'"
+                  (click)="analyzeHeadings()"
+                  icon="pi pi-refresh"
+                />
+              </div>
+            } @else if (row.id === 'alerts') {
               <aida-alerts
                 [analysisTrigger]="effectiveAnalysisTriggers().alerts"
                 [pagePath]="compareService.selectedPage()"

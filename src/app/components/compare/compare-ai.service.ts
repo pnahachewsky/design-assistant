@@ -13,6 +13,7 @@ import { CompareService } from '../../views/tasks/compare-versions/compare-versi
 import { AlertRewriteOrchestratorService } from './compare-problems/design-components/alerts/alert-rewrite-orchestrator.service';
 import { AlertService } from './compare-problems/design-components/alerts/alert.service';
 import { DoormatAnalysisService } from './compare-problems/design-components/doormats/doormat-analysis.service';
+import { HeadingAnalysisService } from './compare-problems/design-components/headings/heading-analysis.service';
 import { DoormatRewriteOrchestratorService } from './compare-problems/design-components/doormats/doormat-rewrite-orchestrator.service';
 
 import { getPromptTaskText } from '../../common/prompts/_prompt.util';
@@ -43,6 +44,7 @@ export class CompareAiService {
   private readonly alertService = inject(AlertService);
   private readonly alertRewriteOrchestrator = inject(AlertRewriteOrchestratorService);
   private readonly doormatAnalysis = inject(DoormatAnalysisService);
+  private readonly headingAnalysis = inject(HeadingAnalysisService);
   private readonly doormatRewriteOrchestrator = inject(DoormatRewriteOrchestratorService);
 
   public readonly userDefinedPrompt = signal<string>('');
@@ -132,8 +134,18 @@ export class CompareAiService {
           if (response !== initialAfter.html) doormatReviewSourceHash = hashString(initialAfter.html);
         }
       } else {
-        // Get response
-        response = await this.openRouterService.getTextFromAI(prompt, JSON.stringify(initialAfter.html), this.compareService.selectedModel()); // note: this can take up to 5 min
+        const model = this.compareService.selectedModel();
+        if (promptKey === 'Headings') {
+          const projectId = this.projectState.getProject().id;
+          await this.headingAnalysis.analyze(pagePath, initialAfter.html, model);
+          if (this.projectState.getProject().id !== projectId) return;
+          const draft = this.projectCache.getPageEdit(pagePath)?.modifiedHtml;
+          if (draft && draft.html !== initialAfter.html) {
+            this.restoreJobStatus(pagePath, previousStatus);
+            return;
+          }
+        }
+        response = await this.openRouterService.getTextFromAI(prompt, JSON.stringify(initialAfter.html), model); // note: this can take up to 5 min
       }
 
       // Cached versions (or snapshot if no cached version available)
