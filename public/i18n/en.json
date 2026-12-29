@@ -90,6 +90,7 @@
 	"aiPrompt.rubric.description": "Description",
 	"aiPrompt.rubric.descriptionEN": "English description",
 	"aiPrompt.rubric.descriptionFR": "French description",
+	"aiPrompt.rubric.headingQuality": "Heading quality and content preservation",
 	"aiPrompt.rubric.keywords": "Keywords",
 	"aiPrompt.rubric.noCommentary": "No commentary",
 	"aiPrompt.rubric.preserveHtmlStructure": "Preserve HTML structure",

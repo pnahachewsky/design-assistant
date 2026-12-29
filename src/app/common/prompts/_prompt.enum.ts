@@ -33,6 +33,7 @@ export enum OutputKey {
 export enum RubricKey {
   NoCommentary = 'aiPrompt.rubric.noCommentary',
   PreserveHtmlStructure = 'aiPrompt.rubric.preserveHtmlStructure',
+  HeadingQuality = 'aiPrompt.rubric.headingQuality',
   CharacterLimit = 'aiPrompt.rubric.characterLimit',
   Description = 'aiPrompt.rubric.description',
   DescriptionEN = 'aiPrompt.rubric.descriptionEN',
@@ -90,6 +91,7 @@ function markForTranslation() {
 
   marker('aiPrompt.rubric.noCommentary');
   marker('aiPrompt.rubric.preserveHtmlStructure');
+  marker('aiPrompt.rubric.headingQuality');
   marker('aiPrompt.rubric.characterLimit');
   marker('aiPrompt.rubric.description');
   marker('aiPrompt.rubric.descriptionEN');

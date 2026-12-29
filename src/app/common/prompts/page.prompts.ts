@@ -240,29 +240,32 @@ follow the loaded resource.
   },
   [PagePromptKey.Headings]: {
     role: RoleKey.ContentDesigner,
-    task: `Structure content into clear, hierarchical headings at h1, h2, h3 and more rarely h4 and h5 levels to improve scannability of the tasks on the page.
-Reorganize content between sections and rewrite where necessary to fit the new semantic structure. Avoid rewriting where possible to keep text like the original.
-Guidelines: 
-Make sure the H1 accurately reflects the content of the whole page.
-Make sure other headings (for example, H2, H3, etc.) accurately describe the content of their section.
-If search terms are provided, try to reflect common terms in the H1 for best SEO practices.
-When writing a heading or subheading, make sure that it:
-· Gives a clear idea of what follows.
-· Is short and contains no unnecessary words.
-· Contains the most relevant terms at the beginning.
-Also ensure that you are meeting the following style requirements:
-· Do not include punctuation in headings.
-· Headings should not be questions – avoid the use of FAQ patterns.
-When thinking of the hierarchy of the headings, apply the following concepts of good information architecture:
-· Keep the page structure consistent, logical and straightforward.
-· Categorize the content into tasks the user of the page can complete or things they need to learn about.
-· Prioritize the content so the most important tasks are easiest to find.
-· Consider the logical order in which the user of the page will need information as they are learning how to complete the task, giving them information gradually.
-· If there are multiple tasks on the page, consider which tasks the user needs to complete or understand before they begin another task, and order the headings accordingly.
-· Do not duplicate sections.
-Tone: use an informative tone while addressing the user directly. Phrase headings where possible as tasks the user of the page can complete or learn about in that section.
-Return only updated HTML code with no other commentary.`,
-    rubric: [RubricKey.NoCommentary, RubricKey.PreserveHtmlStructure],
+    task: `Review every content heading (H1 through H6) in the supplied HTML, in the original language. Read the outline first, then compare each heading with the content it introduces, its parent and its siblings. Improve unclear wording and incorrect levels. Keep effective headings.
+
+Editing boundaries
+- Edit only existing heading text and heading levels. When a table of contents link repeats a heading you change, update its label to match using the existing fragment target. Preserve every href and ID.
+- Keep all other content and markup unchanged, including punctuation, lists, eligibility conditions, examples, summary elements, form controls, component labels, metadata and page details. Preserve all attributes, inline elements and section order. Do not add, remove, merge or move sections or headings.
+
+Page title
+- Make the H1 specific enough to distinguish the page in search results. Use plain language and put the key topic and audience early, ideally within the first 60 to 65 characters. Never sacrifice necessary distinctions for length.
+- Read stacked titles, adjacent topic labels and hidden suffixes together. Preserve the parent context and its markup exactly. Do not repeat it in the editable title. Preserve GCWeb subway title patterns.
+
+Section headings
+- Read each heading as a navigation label. Readers scanning the outline should know where to find a task or answer. Keep clear task wording such as "Who can apply" instead of shortening it to "Eligibility". Preserve legal distinctions, audience qualifiers and time periods.
+- Replace generic labels such as "Note", "Exception", "Example", "Other", "Details" and "Prior years" whenever the section identifies a more specific subject. Name what the exception applies to or what the example illustrates. Do not guess when the subject is unclear.
+- Compare related siblings as a group. Use matching grammatical forms for equivalent choices, steps or categories. For example, pair "Pay online" with "Pay by phone". Keep the words that distinguish each option and avoid repetitive introductions.
+- Lead with meaningful keywords. Use familiar audience terms, including supplied search terms, and respect English or French word order.
+- Use sentence case. Respect proper names, acronyms and official publication titles. Avoid promotional language. Use an abbreviation alone only if better known than its full form. Keep both forms when readers use both. Do not invent abbreviations.
+- Avoid FAQ-style questions. Labels such as "Who can apply" are appropriate. Omit terminal punctuation except for actual questions asking for input in forms, wizards, surveys or quizzes. Retain useful internal punctuation, including colons, dashes, slashes and parentheses.
+
+Hierarchy
+- Review levels independently of wording. Correct the heading tags even when the text is already effective. Use one H1 for an ordinary page, H2 for main sections, H3 for their subsections and H4 for the next level.
+- Identify each section's parent from its scope. If information applies to several sibling options, place its heading at the same level as those options. Nest it under the last option only if it applies exclusively to that option.
+- Recheck the entire outline after editing. Correct every skipped descent in editable content. For example, change an H4 directly under an H2 to H3 when it introduces a subsection. Returning from H4 to H2 is valid.
+- Avoid H5 and H6 where a shallower hierarchy accurately represents the relationships. Never flatten distinct levels or change a level for visual styling. If a fix requires edits outside the allowed scope, preserve the original.
+
+Return the complete supplied HTML with only the permitted edits, including all unchanged content through the final closing tag.`,
+    rubric: [RubricKey.NoCommentary, RubricKey.HeadingQuality, RubricKey.PreserveHtmlStructure],
     output: OutputKey.Html,
   },
   [PagePromptKey.PlainLanguage]: {

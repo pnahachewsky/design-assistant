@@ -40,5 +40,13 @@ export const RubricFragment: Record<RubricKey, string[]> = {
   ],
   [RubricKey.NoCommentary]: ['Response contains no preamble or explanatory text beyond what was requested.'],
   [RubricKey.PreserveHtmlStructure]: ['Original HTML structure, attributes, and formatting are maintained where possible.'],
+  [RubricKey.HeadingQuality]: [
+    'The complete title identifies the page without repeating visible or hidden context.',
+    'The outline identifies tasks and topics without losing meaningful qualifiers. Generic labels have been made specific wherever the content supports it.',
+    'Related sibling headings use parallel grammatical forms and distinguish each option clearly.',
+    'Each editable heading belongs under the correct parent. No editable section skips a level on descent or nests shared information under a single option.',
+    'Only heading text, heading levels and matching table of contents labels differ from the input. All other text, attributes, link targets and anchors are preserved in order.',
+    'The output includes the entire input document or fragment, with no omissions, placeholders or unfinished tags.',
+  ],
   [RubricKey.CharacterLimit]: ['Response must be under the specified character limit.'],
 };
