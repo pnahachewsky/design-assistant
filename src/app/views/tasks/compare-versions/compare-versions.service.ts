@@ -37,7 +37,7 @@ export class CompareService {
 
   public readonly aiDrawerVisible = signal<boolean>(false);
   public readonly selectedTask = signal<AiTaskOption>('default');
-  public readonly selectedPrompt = signal<keyof typeof PagePromptKey>('Doormats');
+  public readonly selectedPrompt = signal<keyof typeof PagePromptKey>('Headings');
   public readonly selectedTense = signal<AiTenseOption>('present');
   public readonly selectedModel = signal<AiFreeModelOptions | AiPaidModelOptions>(AI_DEFAULT_MODEL);
 }
