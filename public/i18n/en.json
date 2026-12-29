@@ -1461,7 +1461,7 @@
 	"problems.headings.ai.terminology": "Unclear terminology",
 	"problems.headings.ai.capitalization": "Capitalization",
 	"problems.headings.assisted": "AI-assisted finding",
-	"problems.headings.progress": "Analyzing headings with AI ({{current}} of {{total}})",
+	"problems.headings.progress": "Analyzing headings with AI · Batches completed: {{current}} of {{total}}",
 	"problems.headings.validation": "AI batches: {{batches}} total · {{partial}} partially accepted · {{failed}} failed or unavailable. Rejected findings: {{rejectedFindings}}. All valid findings and local checks are shown.",
 	"problems.headings.incomplete": "AI analysis was incomplete for {{failed}} of {{total}} batches. Local checks and any successful AI findings are shown. Re-analyze to try again.",
 	"problems.headings.localOnly": "This saved report contains local checks only. Re-analyze to include AI findings.",

@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { MessageService } from 'primeng/api';
 
 import { OpenRouterService } from '../../../../../services/ai/openrouter.service';
+import { AiPromptService } from '../../../../../services/ai/prompt.service';
 import { ProjectStateService } from '../../../../../services/project-state.service';
 
 import { hashString } from '../../../../../utilities/html/hash.util';
@@ -17,10 +18,13 @@ import { ProblemPrompts } from '../../../../../common/prompts/problems.prompts';
 import { headingBatches, headingOutline, mergeHeadingFindings, parseHeadingFindings } from './heading-ai';
 import { analyzeHeadings } from './heading-analysis';
 
+const maxConcurrentBatches = 3;
+
 @Injectable({ providedIn: 'root' })
 export class HeadingAnalysisService {
   private readonly project = inject(ProjectStateService);
   private readonly router = inject(OpenRouterService);
+  private readonly prompts = inject(AiPromptService);
   private readonly pending = new Map<string, Promise<void>>();
   private readonly progress = signal<Partial<Record<string, { current: number; total: number }>>>({});
   private readonly messages = inject(MessageService);
@@ -72,18 +76,30 @@ export class HeadingAnalysisService {
     const { sections, ...local } = analyzeHeadings(html);
     const report: HeadingIssuesReport = { ...local, analyzedHtmlHash: hashString(html) };
     const batches = headingBatches(sections);
-    const findings: HeadingIssuesReport['findings'] = [];
+    const results: HeadingIssuesReport['findings'][] = [];
     const models = new Set<string>();
     let failed = 0;
     let partial = 0;
     let rejectedFindings = 0;
     let consecutiveRequestFailures = 0;
-    for (const [i, batch] of batches.entries()) {
-      if (key !== this.key(path)) return;
-      this.progress.update((state) => ({ ...state, [key]: { current: i + 1, total: batches.length } }));
+    let stopped = false;
+    let next = 0;
+    let completed = 0;
+    const updateProgress = () => this.progress.update((state) => ({ ...state, [key]: { current: completed, total: batches.length } }));
+    const processBatch = async (i: number) => {
+      const batch = batches[i];
       try {
-        const input = { language: getUrlLang(path) ?? 'same as page', batch: i + 1, total: batches.length, outlineIndexLevelText: headingOutline(sections, batch), sections: batch };
-        const response = await this.router.sendToAI(ProblemPrompts[ProblemsPromptKey.HeadingIssues], JSON.stringify(input), model);
+        const input = {
+          language: getUrlLang(path) ?? 'same as page',
+          batch: i + 1,
+          total: batches.length,
+          contextOutline: headingOutline(sections, batch),
+          allowedIndexes: batch.map((section) => section.index),
+          sections: batch,
+        };
+        // Use the precomposed path to avoid logging the full prompt for every batch.
+        const messages = this.prompts.composeMessages(ProblemPrompts[ProblemsPromptKey.HeadingIssues], JSON.stringify(input));
+        const response = await this.router.sendMessages(messages, model, 0, 'paid', 'heading-analysis');
         consecutiveRequestFailures = 0;
         const choice = response.choices?.[0];
         if (!choice || (choice.finish_reason && choice.finish_reason !== 'stop')) throw new Error(`Incomplete heading analysis: ${choice?.finish_reason ?? 'no choice'}`);
@@ -92,9 +108,10 @@ export class HeadingAnalysisService {
           rejectedFindings += parsed.rejected.length;
           if (parsed.findings.length) partial++;
           else failed++;
-          console.warn('Heading findings rejected', { batch: i + 1, requestId: response.id, retained: parsed.findings.length, rejected: parsed.rejected });
+          const details = parsed.rejected.map(({ position, reasons }) => `#${position} ${reasons.join('; ')}`).join(' | ');
+          console.info(`[Headings] Batch ${i + 1}/${batches.length} · kept ${parsed.findings.length} · rejected ${parsed.rejected.length} · ${details.replace(/\s+/g, ' ')} · ${response.id}`);
         }
-        findings.push(...parsed.findings);
+        results[i] = parsed.findings;
         models.add(response.model || model);
       } catch (error) {
         failed++;
@@ -103,14 +120,24 @@ export class HeadingAnalysisService {
         if (error && typeof error === 'object' && 'status' in error) {
           consecutiveRequestFailures++;
           if ([0, 401, 402, 403, 429].includes(Number(error.status)) || consecutiveRequestFailures >= 2) {
-            failed += batches.length - i - 1;
-            break;
+            stopped = true;
           }
         }
       }
-    }
+    };
+    const worker = async () => {
+      while (!stopped && next < batches.length && key === this.key(path)) {
+        await processBatch(next++);
+        completed++;
+        updateProgress();
+      }
+    };
+    updateProgress();
+    await Promise.all(Array.from({ length: Math.min(maxConcurrentBatches, batches.length) }, worker));
     if (key !== this.key(path)) return;
-    mergeHeadingFindings(report, findings);
+    // Count unscheduled work once, after all in-flight requests have settled.
+    failed += batches.length - next;
+    mergeHeadingFindings(report, results.flat());
     for (const finding of report.findings) finding.include = true;
     report.ai = { batches: batches.length, failed, partial, rejectedFindings, models: [...models], analyzedAt: new Date().toISOString() };
     const stored = this.project.setHeadingIssuesReport(path, report);

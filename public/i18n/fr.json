@@ -1461,7 +1461,7 @@
 	"problems.headings.ai.terminology": "Terminologie ambiguë",
 	"problems.headings.ai.capitalization": "Emploi des majuscules",
 	"problems.headings.assisted": "Constat de l’IA",
-	"problems.headings.progress": "Analyse des titres par IA ({{current}} sur {{total}})",
+	"problems.headings.progress": "Analyse des titres par IA · Lots terminés : {{current}} sur {{total}}",
 	"problems.headings.validation": "Lots de l’IA : {{batches}} au total · {{partial}} partiellement acceptés · {{failed}} en échec ou indisponibles. Constats rejetés : {{rejectedFindings}}. Tous les constats valides et les vérifications locales sont affichés.",
 	"problems.headings.incomplete": "L’analyse par IA est incomplète pour {{failed}} lots sur {{total}}. Les vérifications locales et les résultats disponibles de l’IA sont affichés. Relancez l’analyse pour réessayer.",
 	"problems.headings.localOnly": "Ce rapport enregistré contient uniquement les vérifications locales. Relancez l’analyse pour inclure les constats de l’IA.",

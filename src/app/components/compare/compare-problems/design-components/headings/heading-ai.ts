@@ -21,6 +21,7 @@ const rank = ['high', 'medium', 'low'];
 type Finding = HeadingIssuesReport['findings'][number];
 const maxChars = 16000;
 const maxSections = 24;
+const maxOutlineChars = 2400;
 
 // Keep the outline compact and repeat the parent title when a long section spans batches.
 export function headingBatches(sections: HeadingSection[]) {
@@ -55,19 +56,34 @@ export function headingBatches(sections: HeadingSection[]) {
 export function headingOutline(sections: HeadingSection[], batch: HeadingSection[]) {
   const first = sections.findIndex((h) => h.index === batch[0].index);
   const last = first + batch.length - 1;
-  const outline = sections.map((h) => [h.index, h.level, h.text.slice(0, 100)]);
-  if (JSON.stringify(outline).length <= 10000) return outline;
-  // For very large guides include the top-level outline, ancestors and nearby peers.
+  const outline = sections.map((h) => `H${h.level} ${h.text.slice(0, 100)}`);
+  if (JSON.stringify(outline).length <= maxOutlineChars) return outline;
+  // Reserve space for ancestors and nearby peers before adding wider page context.
   const parents = new Map<number, number>();
   for (let i = 0; i < first; i++) {
     const level = sections[i].level;
     for (const depth of parents.keys()) if (depth >= level) parents.delete(depth);
     parents.set(level, i);
   }
-  const nearby = new Set(parents.values());
-  const context = outline.filter((_, i) => sections[i].level <= 2 || nearby.has(i) || (i >= first - 4 && i <= last + 4));
-  if (JSON.stringify(context).length <= 10000) return context;
-  return outline.filter((_, i) => nearby.has(i) || (i >= first - 4 && i <= last + 4));
+  const selected = new Set<number>();
+  let remaining = maxOutlineChars - 2;
+  function include(i: number) {
+    if (!outline[i] || selected.has(i)) return;
+    const cost = JSON.stringify(outline[i]).length + (selected.size ? 1 : 0);
+    if (cost > remaining) return;
+    selected.add(i);
+    remaining -= cost;
+  }
+  parents.forEach(include);
+  for (let offset = 1; offset <= 4; offset++) {
+    include(first - offset);
+    include(last + offset);
+  }
+  for (let i = first; i <= last; i++) include(i);
+  sections.forEach((section, i) => {
+    if (section.level <= 2) include(i);
+  });
+  return outline.filter((_, i) => selected.has(i));
 }
 
 function trimmed(value: unknown): string {
