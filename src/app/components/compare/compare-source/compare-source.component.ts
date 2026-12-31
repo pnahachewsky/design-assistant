@@ -198,7 +198,8 @@ export class CompareSourceComponent implements OnDestroy {
     }
     if (this.editing()) {
       //edit
-      editable.setAttribute('contenteditable', 'true');
+      // Use the clipboard's plain text even when the editor also supplies highlighted HTML.
+      editable.setAttribute('contenteditable', 'plaintext-only');
       editable.addEventListener('contextmenu', this.onSourceContextMenu);
       editable.focus();
     } else {
@@ -206,7 +207,8 @@ export class CompareSourceComponent implements OnDestroy {
       editable.setAttribute('contenteditable', 'false');
       editable.removeEventListener('contextmenu', this.onSourceContextMenu);
 
-      const updatedContent = await this.htmlNormalizationService.formatHtml(editable.textContent);
+      // Chrome can represent pasted line breaks as <br>, which textContent drops.
+      const updatedContent = await this.htmlNormalizationService.formatHtml(editable.innerText);
 
       const beforeContent = this.resolvedBefore();
       const afterContent = this.resolvedAfter();
