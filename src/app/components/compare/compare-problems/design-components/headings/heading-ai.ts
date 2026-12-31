@@ -86,11 +86,20 @@ export function headingOutline(sections: HeadingSection[], batch: HeadingSection
   return outline.filter((_, i) => selected.has(i));
 }
 
+const normalized = (text: string) => text.normalize().replace(/\s+/g, ' ').trim();
+
+export function redundantSuggestion(category: string, recommendation: string, section: HeadingSection) {
+  if (section.panel && category === headingCategories.unnecessary) return true;
+  const text = normalized(recommendation);
+  const proposed = text.match(/^(?:(?:change to|rename to|replace with|use|remplacer par|renommer en)\s*:?\s*)?["'“‘«](.+)["'”’»][.!]?$/iu);
+  return normalized(proposed?.[1] ?? text) === normalized(section.text);
+}
+
 function trimmed(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-export function parseHeadingFindings(content: string, batch: HeadingSection[]) {
+export function parseHeadingFindings(content: string, batch: HeadingSection[], allowed?: readonly string[]) {
   const data = JSON.parse(
     content
       .trim()
@@ -117,7 +126,7 @@ export function parseHeadingFindings(content: string, batch: HeadingSection[]) {
     const reasons: string[] = [];
     if (typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1) reasons.push('Expected a positive integer heading index');
     else if (!section) reasons.push(`Heading index ${id} is outside this batch`);
-    if (!Object.hasOwn(headingCategories, category)) reasons.push(`Unknown or missing category: ${category.slice(0, 60)}`);
+    if (!Object.hasOwn(headingCategories, category) || (allowed && !allowed.includes(category))) reasons.push(`Unknown or missing category: ${category.slice(0, 60)}`);
     if (!rank.includes(severity)) reasons.push(`Unknown or missing severity: ${severity.slice(0, 60)}`);
     if (!evidence) reasons.push('Expected non-empty evidence text');
     if (!recommendation) reasons.push('Expected non-empty recommendation text');
@@ -125,10 +134,12 @@ export function parseHeadingFindings(content: string, batch: HeadingSection[]) {
       rejected.push({ position, reasons });
       return;
     }
+    const key = headingCategories[category as keyof typeof headingCategories];
+    if (redundantSuggestion(key, recommendation, section)) return;
     const { index, level, text } = section;
     findings.push({
       heading: { index, level, text },
-      category: headingCategories[category as keyof typeof headingCategories],
+      category: key,
       severity,
       guidance: '',
       params: {},
@@ -141,10 +152,13 @@ export function parseHeadingFindings(content: string, batch: HeadingSection[]) {
 export function mergeHeadingFindings(report: HeadingIssuesReport, findings: Finding[]) {
   const sorted = findings.sort((a, b) => rank.indexOf(a.severity) - rank.indexOf(b.severity) || a.heading!.index - b.heading!.index);
   const seen = new Set<string>();
+  const recommendations = new Set<string>();
   const chips = new Map<string, string>();
   const unique = sorted.filter((f) => {
     const key = JSON.stringify([f.heading!.index, f.category, f.ai!.evidence.toLowerCase()]);
-    if (seen.has(key)) return false;
+    const recommendation = JSON.stringify([f.heading!.index, normalized(f.ai!.recommendation)]);
+    if (seen.has(key) || recommendations.has(recommendation)) return false;
+    recommendations.add(recommendation);
     seen.add(key);
     if (!chips.has(f.category)) chips.set(f.category, f.severity);
     return true;

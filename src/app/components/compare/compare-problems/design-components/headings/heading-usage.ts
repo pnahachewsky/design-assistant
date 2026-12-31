@@ -1,5 +1,6 @@
-import { environment } from '../../../../../../environments/environment';
 import type { OpenRouterResponse } from '../../../../../services/ai/openrouter.service';
+
+import { environment } from '../../../../../../environments/environment';
 
 // One instance per run, shared by its concurrent workers.
 export class HeadingUsage {
@@ -27,10 +28,12 @@ export class HeadingUsage {
     this.totalTokens += usage.total_tokens ?? usage.prompt_tokens + usage.completion_tokens;
   }
 
-  log(stage: 'analysis' | 'rewrite', requestedModel: string, plannedBatches: number) {
+  log(stage: 'analysis' | 'rewrite', requestedModel: string, plannedBatches: number, mode: string, review?: string) {
     if (environment.production) return;
     console.info('[Headings] Usage summary', {
       stage,
+      review,
+      mode,
       requestedModel,
       models: [...this.models],
       plannedBatches,

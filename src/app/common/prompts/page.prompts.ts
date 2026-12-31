@@ -244,8 +244,9 @@ follow the loaded resource.
 
 Editing boundaries
 - Return at most one change per supplied section index. Copy the index exactly. Only include text if allowText is true and level if allowLevel is true. Omit unchanged fields and unchanged headings.
-- Use only the selected issues. Evaluate each repeated heading separately in its own context. Add distinguishing context when helpful. Preserve intentional repetition.
-- For parallel structure, improve just the heading under review or the related siblings in the same group when necessary. Do not force every sibling to change. Use only authorized indexes.
+- Use only the selected issues. Treat evidence as a diagnosis to verify against the section. Independently compose the shortest accurate heading that resolves the issue. If the evidence is unsupported or the current heading already works, omit the change.
+- Use parentText and the outline to understand scope. Avoid repeating the page topic or audience unless it distinguishes this section. For a panel, base the wording on its own content. Check who is included or excluded, what conditions apply and whether an exception applies before choosing words.
+- For parallel structure, match grammar only. Preserve each sibling's distinct subject, audience, conditions and exceptions. Never copy one title across siblings. Keep effective peers unchanged. Use only authorized indexes.
 - Text must be plain text for the editable label only. Never return markup, explanations, IDs, body content or navigation changes. Never add, move, delete or merge headings.
 
 Page title
@@ -254,7 +255,7 @@ Page title
 
 Section headings
 - Read each heading as a navigation label. Readers scanning the outline should know where to find a task or answer. Keep clear task wording such as "Who can apply" instead of shortening it to "Eligibility". Preserve legal distinctions, audience qualifiers and time periods.
-- Replace generic labels such as "Note", "Exception", "Example", "Other", "Details" and "Prior years" whenever the section identifies a more specific subject. Name what the exception applies to or what the example illustrates. Do not guess when the subject is unclear.
+- Evaluate each repeated heading independently. Replace generic labels such as "Note", "Notes", "Exception", "Example", "Other", "Details" and "Prior years" when the section identifies a more specific subject. Name what the exception applies to or what the example illustrates. Preserve intentional repetition. Do not guess when the subject is unclear.
 - Compare related siblings as a group. Use matching grammatical forms for equivalent choices, steps or categories. For example, pair "Pay online" with "Pay by phone". Keep the words that distinguish each option and avoid repetitive introductions.
 - Lead with meaningful keywords. Use familiar audience terms, including supplied search terms, and respect English or French word order.
 - Use sentence case. Respect proper names, acronyms and official publication titles. Avoid promotional language. Use an abbreviation alone only if better known than its full form. Keep both forms when readers use both. Do not invent abbreviations.
@@ -264,7 +265,7 @@ Hierarchy
 - Review levels independently of wording. Correct the heading tags even when the text is already effective. Use one H1 for an ordinary page, H2 for main sections, H3 for their subsections and H4 for the next level.
 - Identify each section's parent from its scope. If information applies to several sibling options, place its heading at the same level as those options. Nest it under the last option only if it applies exclusively to that option.
 - Check the outline after editing. Correct skipped descents only where authorized. Returning from H4 to H2 is valid.
-- Avoid H5 and H6 where a shallower hierarchy accurately represents the relationships. Never flatten distinct levels or change a level for visual styling. If a fix requires edits outside the allowed scope, preserve the original.
+- Keep H5 and H6 when they describe genuine subsections. Change a level only when the evidence identifies an incorrect parent and the new level fixes that relationship without misplacing subsequent headings. If the relationship is uncertain, preserve the original.
 
 Return {"changes":[]} if no authorized correction is appropriate.`,
     rubric: [RubricKey.NoCommentary, RubricKey.HeadingQuality],

@@ -1,0 +1,2398 @@
+{
+  "count": 264,
+  "findings": [
+    {
+      "heading": {
+        "index": 5,
+        "level": 2,
+        "text": "What's new"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"What's new\" is followed by a list of specific tax changes without indicating the scope or timeframe of these updates.",
+        "recommendation": "The heading should specify the nature or timeframe of the updates to help users identify if the information is relevant to their current tax filing period."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 6,
+        "level": 3,
+        "text": "First-time home buyers' (FTHB) GST/HST rebate"
+      },
+      "category": "problems.headings.ai.hierarchy",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section 'First-time home buyers' (FTHB) GST/HST rebate' is nested under 'What's new', which is a section for recent updates to the guide.",
+        "recommendation": "Move this section to the 'GST/HST rebates for new housing' parent, as it describes a specific rebate program rather than a recent change to the legislation."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 7,
+        "level": 3,
+        "text": "Ontario FTHB rebate"
+      },
+      "category": "problems.headings.ai.hierarchy",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section 'Ontario FTHB rebate' is nested under 'What's new'.",
+        "recommendation": "Move this section to the 'GST/HST rebates for new housing' parent to group it with other provincial rebate programs."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 8,
+        "level": 3,
+        "text": "Ontario enhanced new housing rebate (Ontario ENHR)"
+      },
+      "category": "problems.headings.ai.hierarchy",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section 'Ontario enhanced new housing rebate (Ontario ENHR)' is nested under 'What's new'.",
+        "recommendation": "Move this section to the 'GST/HST rebates for new housing' parent to group it with other provincial rebate programs."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 9,
+        "level": 3,
+        "text": "Ontario enhanced new residential rental property rebate (Ontario ENRRP rebate)"
+      },
+      "category": "problems.headings.ai.hierarchy",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section 'Ontario enhanced new residential rental property rebate (Ontario ENRRP rebate)' is nested under 'What's new'.",
+        "recommendation": "Move this section to the 'GST/HST new residential rental property rebate' parent to group it with other rental property rebates."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 10,
+        "level": 3,
+        "text": "Purpose-built rental housing rebate (PBRH rebate)"
+      },
+      "category": "problems.headings.ai.hierarchy",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section 'Purpose-built rental housing rebate (PBRH rebate)' is nested under 'What's new'.",
+        "recommendation": "Move this section to the 'GST/HST new residential rental property rebate' parent to group it with other rental property rebates."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 11,
+        "level": 3,
+        "text": "Revised eligibility rules"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Revised eligibility rules\" does not specify which program or rebate the rules apply to, forcing the reader to scan the content to identify the subject.",
+        "recommendation": "The heading should explicitly name the specific rebate or program to which these revised rules apply."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 12,
+        "level": 2,
+        "text": "Definitions"
+      },
+      "category": "problems.headings.ai.missing",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section contains a long list of definitions, but the paragraph beginning \"For the purposes of the public service bodies' rebate, a municipality includes...\" introduces a specific, distinct policy application for municipalities that is separate from the general definition of a municipality.",
+        "recommendation": "The content regarding the public service bodies' rebate should be separated under its own subheading to ensure readers looking for general definitions are not confused by the specific rebate-related criteria."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 32,
+        "level": 3,
+        "text": "What is a small supplier"
+      },
+      "category": "problems.headings.ai.missing",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section contains a paragraph beginning \"Voluntary registration\" which introduces a distinct procedural option for small suppliers that is separate from the criteria for determining small supplier status.",
+        "recommendation": "The voluntary registration content should be separated under its own subheading to distinguish the eligibility criteria for small suppliers from the process and implications of choosing to register voluntarily."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 102,
+        "level": 2,
+        "text": "Claiming ITCs for operating expenses"
+      },
+      "category": "problems.headings.ai.missing",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section begins with general operating expenses but transitions at \"The method you use to determine the percentage...\" to a distinct procedural requirement for calculating usage percentages for mixed-use expenses.",
+        "recommendation": "The methodology for calculating usage percentages should be separated under its own subheading to help readers distinguish between the eligibility for ITCs and the specific calculation methods required for mixed-use property."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 232,
+        "level": 3,
+        "text": "Acquiring property and services from a municipality"
+      },
+      "category": "problems.headings.ai.missing",
+      "severity": "medium",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The section begins with general rules for acquiring property from a municipality but transitions at \"Municipalities may charge a development fee...\" to a distinct topic regarding the tax treatment of development fees and how they are handled by developers.",
+        "recommendation": "The content regarding development fees should be separated under its own subheading to ensure developers can easily locate the specific rules for recovering these costs, which differ from the general rules for municipal supplies."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 15,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" provides no indication of the subject matter, which concerns special rules for charities.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 16,
+        "level": 3,
+        "text": "Who pays the GST/HST"
+      },
+      "category": "problems.headings.ai.parallel",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The headings 'Who pays the GST/HST' (16) and 'Who charges the GST/HST' (18) are siblings under the parent 'How does the GST/HST work' (14).",
+        "recommendation": "Ensure the grammatical structure consistently reflects the active or passive roles of the parties involved in the tax transaction to help readers distinguish between the payer and the collector."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 17,
+        "level": 2,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not signal that the content explains the legal terminology used for First Nations people.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 21,
+        "level": 4,
+        "text": "Notes"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Notes\" is generic and does not indicate that the content clarifies the scope of taxable supplies and real property.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 27,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content clarifies the definition of supplying real property.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 29,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines an interest in housing.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 30,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content clarifies when a person is not a builder.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 34,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses liability for uncharged GST/HST.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 37,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content excludes self-supply scenarios.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 38,
+        "level": 2,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content limits the scope of the rules to taxable sales of real property.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 39,
+        "level": 3,
+        "text": "Vendor collects and remits the tax"
+      },
+      "category": "problems.headings.ai.parallel",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The headings 'Vendor collects and remits the tax' (39) and 'Purchaser pays tax directly to the CRA' (41) are siblings under the parent 'Determining if the vendor or purchaser collects and remits the GST/HST' (36).",
+        "recommendation": "Maintain a consistent grammatical focus on the party responsible for the action or the nature of the tax obligation to ensure clarity regarding compliance requirements."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 40,
+        "level": 2,
+        "text": "Notes"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Notes\" is generic and does not indicate that the content covers mandatory electronic filing and payment requirements.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 42,
+        "level": 2,
+        "text": "Notes"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Notes\" is generic and does not indicate that the content covers payment methods and specific forms for purchasers.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 51,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content explains the recovery of provincial sales tax via ITCs.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 55,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses when GST/HST becomes payable and ITC eligibility.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 57,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines the date payment becomes due.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 64,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses forfeited deposits.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 76,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content explains ITC recovery for registrants.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 80,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses optional use of GST/HST NETFILE.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 83,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses electronic filing for non-registrants.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 85,
+        "level": 3,
+        "text": "Notes"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Notes\" is generic and does not indicate that the content covers mandatory electronic filing and specific rebate forms.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 90,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses quarterly instalment requirements for annual filers.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 93,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses simplified accounting for public service bodies.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 95,
+        "level": 2,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses the simplified method for claiming ITCs.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 103,
+        "level": 2,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses the exclusion of financial institutions from the 90% rule.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 106,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses meal and entertainment expenses for charities and public institutions.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 108,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines exclusions from capital property.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 111,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content excludes real property from the primary use rule.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 113,
+        "level": 4,
+        "text": "Notes"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Notes\" is generic and does not indicate that the content addresses primary use rule applications for PSBs and financial institutions.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 116,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines the last acquisition for ITC purposes.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 117,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses capital cost allowance ceilings for passenger vehicles.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 122,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses consequences of changing use to 50% or less.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 125,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses consequences of changing use to more than 50%.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 128,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines purchase types for capital real property.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 129,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content references a summary chart for ITC rules.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 130,
+        "level": 4,
+        "text": "Corporations and partnerships"
+      },
+      "category": "problems.headings.ai.parallel",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The headings 'Corporations and partnerships' (130), 'Individuals' (132), 'Public service bodies' (133), and 'Financial institutions' (134) are siblings under the parent 'Claiming ITCs for purchases of capital real property' (127).",
+        "recommendation": "Ensure the headings consistently identify the entity type or the specific rule applicable to that entity to avoid ambiguity regarding eligibility criteria."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 131,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content excludes financial institutions from specific ITC rules.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 139,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses ITC rules for new registrants.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 143,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses the 90% threshold for full ITC claims.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 150,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses ITC rules for individuals becoming registrants.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 154,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses the 90% threshold for full ITC claims for individuals.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 156,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses the 10% threshold for stopping commercial use.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 172,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses repair and maintenance costs.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 173,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses deemed collection on leased housing.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 175,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses parking space leases.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 177,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses self-supply rules for non-registrants.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 178,
+        "level": 5,
+        "text": "Notes"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Notes\" is generic and does not indicate that the content addresses mixed-use, communal organizations, and remote work sites.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 180,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses self-supply exceptions for individuals.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 182,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses multiple unit housing self-supply.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 186,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses ordering Form GST62.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 192,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses exceptions for shareholders or partners.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 196,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses builder status for substantial renovations.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 201,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses rebate eligibility thresholds.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 204,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses rebate eligibility for multiple owners.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 206,
+        "level": 5,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses interest on rebates.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 209,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses FTHB rebate thresholds.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 224,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines \"individual\" for the purpose of the section.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 227,
+        "level": 3,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses the extension of rules to assignment sales.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 231,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses charity-specific rules.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 237,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses self-supply rules for governments and municipalities.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 240,
+        "level": 2,
+        "text": "Special situations"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Special situations\" is generic and does not describe the specific tax topics covered, such as joint ventures, seizures, or remote work sites.",
+        "recommendation": "The heading should be more descriptive of the specific tax scenarios or administrative topics addressed in this section."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 242,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content addresses joint venture exclusions.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 247,
+        "level": 4,
+        "text": "Note"
+      },
+      "category": "problems.headings.ai.vague",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The heading \"Note\" is generic and does not indicate that the content defines eligible individuals for remote work sites.",
+        "recommendation": "Use a descriptive heading that identifies the specific topic or audience affected by the note."
+      },
+      "include": true
+    },
+    {
+      "heading": {
+        "index": 249,
+        "level": 3,
+        "text": "GST/HST electronic filing and remitting"
+      },
+      "category": "problems.headings.ai.parallel",
+      "severity": "low",
+      "guidance": "",
+      "params": {},
+      "ai": {
+        "evidence": "The headings 'GST/HST electronic filing and remitting' (249), 'Handle your business taxes online' (250), and 'Online payments' (251) are siblings under the parent 'Digital services' (248).",
+        "recommendation": "Standardize the grammatical form to either noun phrases or imperative verbs to help users identify the specific digital service or action available."
+      },
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 15,
+        "level": 3,
+        "text": "Note"
+      },
+      "params": {
+        "count": 53
+      },
+      "levels": [
+        {
+          "level": 2,
+          "count": 4
+        },
+        {
+          "level": 3,
+          "count": 13
+        },
+        {
+          "level": 4,
+          "count": 19
+        },
+        {
+          "level": 5,
+          "count": 17
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 21,
+        "level": 4,
+        "text": "Notes"
+      },
+      "params": {
+        "count": 6
+      },
+      "levels": [
+        {
+          "level": 2,
+          "count": 2
+        },
+        {
+          "level": 3,
+          "count": 1
+        },
+        {
+          "level": 4,
+          "count": 2
+        },
+        {
+          "level": 5,
+          "count": 1
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 45,
+        "level": 4,
+        "text": "Example"
+      },
+      "params": {
+        "count": 10
+      },
+      "levels": [
+        {
+          "level": 3,
+          "count": 1
+        },
+        {
+          "level": 4,
+          "count": 5
+        },
+        {
+          "level": 5,
+          "count": 4
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 130,
+        "level": 4,
+        "text": "Corporations and partnerships"
+      },
+      "params": {
+        "count": 2
+      },
+      "levels": [
+        {
+          "level": 4,
+          "count": 2
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 132,
+        "level": 4,
+        "text": "Individuals"
+      },
+      "params": {
+        "count": 2
+      },
+      "levels": [
+        {
+          "level": 4,
+          "count": 2
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 133,
+        "level": 4,
+        "text": "Public service bodies"
+      },
+      "params": {
+        "count": 2
+      },
+      "levels": [
+        {
+          "level": 3,
+          "count": 1
+        },
+        {
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 134,
+        "level": 4,
+        "text": "Financial institutions"
+      },
+      "params": {
+        "count": 2
+      },
+      "levels": [
+        {
+          "level": 3,
+          "count": 1
+        },
+        {
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.label",
+      "guidance": "problems.headings.labelAdvice",
+      "heading": {
+        "index": 190,
+        "level": 3,
+        "text": "If you sell the building part of new housing and lease the related land"
+      },
+      "params": {
+        "label": "If you sell the building part of a new housing and lease the related land"
+      },
+      "include": true
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice",
+      "heading": {
+        "index": 214,
+        "level": 4,
+        "text": "Ontario new home affordability payment"
+      },
+      "params": {
+        "count": 2
+      },
+      "levels": [
+        {
+          "level": 3,
+          "count": 1
+        },
+        {
+          "level": 4,
+          "count": 1
+        }
+      ],
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.deep",
+      "guidance": "problems.headings.deepAdvice",
+      "params": {
+        "count": 45
+      },
+      "depth": 5,
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 3,
+        "level": 2,
+        "text": "Find out if this guide is for you"
+      },
+      "params": {
+        "count": 201
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 12,
+        "level": 2,
+        "text": "Definitions"
+      },
+      "params": {
+        "count": 2122
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 13,
+        "level": 2,
+        "text": "What is the GST/HST"
+      },
+      "params": {
+        "count": 226
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 14,
+        "level": 2,
+        "text": "How does the GST/HST work"
+      },
+      "params": {
+        "count": 433
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 25,
+        "level": 4,
+        "text": "What is a self-supply"
+      },
+      "params": {
+        "count": 544
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 26,
+        "level": 3,
+        "text": "Supplies of construction services and real property are taxed differently"
+      },
+      "params": {
+        "count": 328
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 28,
+        "level": 3,
+        "text": "Determining if you are a builder for GST/HST purposes"
+      },
+      "params": {
+        "count": 446
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 31,
+        "level": 3,
+        "text": "Do you have to register for the GST/HST"
+      },
+      "params": {
+        "count": 234
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 32,
+        "level": 3,
+        "text": "What is a small supplier"
+      },
+      "params": {
+        "count": 639
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 33,
+        "level": 2,
+        "text": "Charging the GST/HST"
+      },
+      "params": {
+        "count": 295
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 36,
+        "level": 2,
+        "text": "Determining if the vendor or purchaser collects and remits the GST/HST"
+      },
+      "params": {
+        "count": 248
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 41,
+        "level": 3,
+        "text": "Purchaser pays tax directly to the CRA"
+      },
+      "params": {
+        "count": 218
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 44,
+        "level": 3,
+        "text": "Place-of-supply rule for real property"
+      },
+      "params": {
+        "count": 218
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 46,
+        "level": 3,
+        "text": "Place-of-supply rules for services and intangible personal property related to real property"
+      },
+      "params": {
+        "count": 272
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 49,
+        "level": 2,
+        "text": "GST/HST and provincial sales tax"
+      },
+      "params": {
+        "next": "Recovering the provincial sales tax you paid by including it in the selling price you charge the purchaser"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 52,
+        "level": 4,
+        "text": "Example"
+      },
+      "params": {
+        "count": 218
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 69,
+        "level": 4,
+        "text": "Holdbacks"
+      },
+      "params": {
+        "count": 205
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 77,
+        "level": 2,
+        "text": "How to file your GST/HST returns"
+      },
+      "params": {
+        "next": "GST/HST registrants"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 87,
+        "level": 3,
+        "text": "Filing and remitting due dates"
+      },
+      "params": {
+        "next": "Monthly and quarterly filers"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 92,
+        "level": 4,
+        "text": "How does the quick method work"
+      },
+      "params": {
+        "count": 241
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 101,
+        "level": 3,
+        "text": "Simplified method for claiming ITCs"
+      },
+      "params": {
+        "count": 350
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 102,
+        "level": 2,
+        "text": "Claiming ITCs for operating expenses"
+      },
+      "params": {
+        "count": 235
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 105,
+        "level": 3,
+        "text": "Claiming ITCs for meal and entertainment expenses"
+      },
+      "params": {
+        "count": 242
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 109,
+        "level": 3,
+        "text": "Claiming ITCs for purchases of capital personal property"
+      },
+      "params": {
+        "next": "Primary use rule"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 115,
+        "level": 3,
+        "text": "Claiming ITCs for improvements to capital personal property"
+      },
+      "params": {
+        "count": 345
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 123,
+        "level": 5,
+        "text": "Example"
+      },
+      "params": {
+        "count": 206
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 135,
+        "level": 3,
+        "text": "Claiming ITCs for improvements to capital real property"
+      },
+      "params": {
+        "count": 205
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 136,
+        "level": 3,
+        "text": "Change-in-use rules for capital real property"
+      },
+      "params": {
+        "next": "Corporations and partnerships"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 140,
+        "level": 5,
+        "text": "Example 1 - Beginning use – Corporations and partnerships"
+      },
+      "params": {
+        "count": 233
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 145,
+        "level": 5,
+        "text": "Example 3 - Decreasing use – Corporations and partnerships"
+      },
+      "params": {
+        "count": 238
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 147,
+        "level": 5,
+        "text": "Example 4 - Stopping use – Corporations and partnerships"
+      },
+      "params": {
+        "count": 476
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 148,
+        "level": 4,
+        "text": "Individuals"
+      },
+      "params": {
+        "count": 225
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 153,
+        "level": 5,
+        "text": "Example 2 - Increasing use – Individuals"
+      },
+      "params": {
+        "count": 247
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 155,
+        "level": 4,
+        "text": "Decreasing use in commercial activities – Individuals"
+      },
+      "params": {
+        "count": 233
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 159,
+        "level": 5,
+        "text": "Example 4 - Stopping use in commercial activities – Individuals"
+      },
+      "params": {
+        "count": 241
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 161,
+        "level": 5,
+        "text": "Example 5 - Changing use to primarily personal use – Individuals"
+      },
+      "params": {
+        "count": 222
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 162,
+        "level": 5,
+        "text": "Changing use to exclusively (90% or more) personal use – Individuals"
+      },
+      "params": {
+        "count": 275
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 163,
+        "level": 5,
+        "text": "Example 6 - Changing use to exclusively (90% or more) personal use – Individuals"
+      },
+      "params": {
+        "count": 293
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 167,
+        "level": 4,
+        "text": "Example – Individuals"
+      },
+      "params": {
+        "count": 323
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 171,
+        "level": 3,
+        "text": "If you sell the housing after renovating it (not a substantial renovation)"
+      },
+      "params": {
+        "count": 382
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 176,
+        "level": 4,
+        "text": "Self-supply when you lease the new housing"
+      },
+      "params": {
+        "count": 318
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 191,
+        "level": 3,
+        "text": "If you are an individual and you live in the new housing"
+      },
+      "params": {
+        "count": 354
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 193,
+        "level": 4,
+        "text": "Exempt sales of housing"
+      },
+      "params": {
+        "count": 297
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 195,
+        "level": 3,
+        "text": "Substantial renovation"
+      },
+      "params": {
+        "count": 390
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 200,
+        "level": 3,
+        "text": "GST/HST new housing rebate"
+      },
+      "params": {
+        "count": 232
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 215,
+        "level": 2,
+        "text": "GST/HST new residential rental property rebate"
+      },
+      "params": {
+        "count": 278
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 217,
+        "level": 3,
+        "text": "Newfoundland and Labrador new residential rental property rebate"
+      },
+      "params": {
+        "count": 211
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 219,
+        "level": 3,
+        "text": "Ontario enhanced new residential rental property rebate"
+      },
+      "params": {
+        "count": 251
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 223,
+        "level": 2,
+        "text": "Sales of real property by individuals and personal trusts"
+      },
+      "params": {
+        "count": 387
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 226,
+        "level": 3,
+        "text": "Residential property flipping rule"
+      },
+      "params": {
+        "count": 361
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 230,
+        "level": 3,
+        "text": "Acquiring real property from a PSB (other than a municipality)"
+      },
+      "params": {
+        "count": 226
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 232,
+        "level": 3,
+        "text": "Acquiring property and services from a municipality"
+      },
+      "params": {
+        "count": 317
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 233,
+        "level": 2,
+        "text": "Doing business with a government"
+      },
+      "params": {
+        "next": "Construction work for a provincial, territorial, or federal government"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 234,
+        "level": 3,
+        "text": "Construction work for a provincial, territorial, or federal government"
+      },
+      "params": {
+        "count": 253
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 236,
+        "level": 3,
+        "text": "Subsidized housing"
+      },
+      "params": {
+        "count": 262
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 239,
+        "level": 5,
+        "text": "Calculating B"
+      },
+      "params": {
+        "count": 510
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 240,
+        "level": 2,
+        "text": "Special situations"
+      },
+      "params": {
+        "next": "Joint ventures"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 241,
+        "level": 3,
+        "text": "Joint ventures"
+      },
+      "params": {
+        "count": 451
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 244,
+        "level": 3,
+        "text": "Seizure and repossession"
+      },
+      "params": {
+        "count": 231
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 246,
+        "level": 3,
+        "text": "Remote work sites"
+      },
+      "params": {
+        "count": 205
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 248,
+        "level": 2,
+        "text": "Digital services"
+      },
+      "params": {
+        "next": "GST/HST electronic filing and remitting"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 250,
+        "level": 3,
+        "text": "Handle your business taxes online"
+      },
+      "params": {
+        "count": 353
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 252,
+        "level": 2,
+        "text": "For more information"
+      },
+      "params": {
+        "next": "If you need help"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice",
+      "heading": {
+        "index": 261,
+        "level": 3,
+        "text": "CRA service feedback program"
+      },
+      "params": {
+        "next": "Service complaints"
+      },
+      "include": true
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice",
+      "heading": {
+        "index": 264,
+        "level": 3,
+        "text": "Cancel or waive penalties and interest"
+      },
+      "params": {
+        "count": 279
+      },
+      "include": true
+    }
+  ],
+  "categories": [
+    {
+      "category": "problems.headings.ai.vague",
+      "severity": "medium"
+    },
+    {
+      "category": "problems.headings.ai.hierarchy",
+      "severity": "medium"
+    },
+    {
+      "category": "problems.headings.ai.missing",
+      "severity": "medium"
+    },
+    {
+      "category": "problems.headings.ai.parallel",
+      "severity": "low"
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.adjacent",
+      "guidance": "problems.headings.adjacentAdvice"
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.long",
+      "guidance": "problems.headings.longAdvice"
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.duplicate",
+      "guidance": "problems.headings.duplicateAdvice"
+    },
+    {
+      "severity": "low",
+      "category": "problems.headings.deep",
+      "guidance": "problems.headings.deepAdvice"
+    },
+    {
+      "severity": "medium",
+      "category": "problems.headings.label",
+      "guidance": "problems.headings.labelAdvice"
+    }
+  ],
+  "severity": "medium",
+  "analyzedHtmlHash": "19srha31xis",
+  "ai": {
+    "batches": 5,
+    "failed": 0,
+    "partial": 0,
+    "rejectedFindings": 0,
+    "models": [
+      "google/gemini-3.1-flash-lite"
+    ],
+    "analyzedAt": "2026-12-31T20:34:55.852Z"
+  }
+}
