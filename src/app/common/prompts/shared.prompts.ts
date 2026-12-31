@@ -45,8 +45,7 @@ export const RubricFragment: Record<RubricKey, string[]> = {
     'The outline identifies tasks and topics without losing meaningful qualifiers. Generic labels have been made specific wherever the content supports it.',
     'Related sibling headings use parallel grammatical forms and distinguish each option clearly.',
     'Each editable heading belongs under the correct parent. No editable section skips a level on descent or nests shared information under a single option.',
-    'Only heading text, heading levels and matching table of contents labels differ from the input. All other text, attributes, link targets and anchors are preserved in order.',
-    'The output includes the entire input document or fragment, with no omissions, placeholders or unfinished tags.',
+    'Each change addresses a selected finding and uses only an authorized index and fields. No HTML is returned.',
   ],
   [RubricKey.CharacterLimit]: ['Response must be under the specified character limit.'],
 };

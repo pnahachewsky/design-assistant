@@ -4,7 +4,7 @@ import type { HeadingIssuesReport } from '../../../../../common/data.model';
 
 import type { HeadingSection } from './heading-analysis';
 
-const categories = {
+export const headingCategories = {
   vague: marker('problems.headings.ai.vague'),
   misleading: marker('problems.headings.ai.misleading'),
   hierarchy: marker('problems.headings.ai.hierarchy'),
@@ -24,9 +24,9 @@ const maxSections = 24;
 const maxOutlineChars = 2400;
 
 // Keep the outline compact and repeat the parent title when a long section spans batches.
-export function headingBatches(sections: HeadingSection[]) {
-  const batches: HeadingSection[][] = [];
-  let batch: HeadingSection[] = [];
+export function headingBatches<T extends HeadingSection>(sections: T[]) {
+  const batches: T[][] = [];
+  let batch: T[] = [];
   let size = 0;
   for (const section of sections) {
     let remaining = section.content;
@@ -117,7 +117,7 @@ export function parseHeadingFindings(content: string, batch: HeadingSection[]) {
     const reasons: string[] = [];
     if (typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1) reasons.push('Expected a positive integer heading index');
     else if (!section) reasons.push(`Heading index ${id} is outside this batch`);
-    if (!Object.hasOwn(categories, category)) reasons.push(`Unknown or missing category: ${category.slice(0, 60)}`);
+    if (!Object.hasOwn(headingCategories, category)) reasons.push(`Unknown or missing category: ${category.slice(0, 60)}`);
     if (!rank.includes(severity)) reasons.push(`Unknown or missing severity: ${severity.slice(0, 60)}`);
     if (!evidence) reasons.push('Expected non-empty evidence text');
     if (!recommendation) reasons.push('Expected non-empty recommendation text');
@@ -128,7 +128,7 @@ export function parseHeadingFindings(content: string, batch: HeadingSection[]) {
     const { index, level, text } = section;
     findings.push({
       heading: { index, level, text },
-      category: categories[category as keyof typeof categories],
+      category: headingCategories[category as keyof typeof headingCategories],
       severity,
       guidance: '',
       params: {},

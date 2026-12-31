@@ -13,6 +13,7 @@ import { htmlProcessingResult } from '../../../services/html-normalization.servi
 import { CompareService } from '../../../views/tasks/compare-versions/compare-versions.service';
 import { AlertService } from './design-components/alerts/alert.service';
 import { DoormatAnalysisService } from './design-components/doormats/doormat-analysis.service';
+import { HeadingAnalysisService } from './design-components/headings/heading-analysis.service';
 
 import { environment } from '../../../../environments/environment';
 
@@ -26,11 +27,14 @@ export class CompareProblemsComponent {
   private readonly translate = inject(TranslateService);
   private readonly alertService = inject(AlertService);
   private readonly doormatAnalysisService = inject(DoormatAnalysisService);
+  private readonly headingAnalysis = inject(HeadingAnalysisService);
   private readonly compareService = inject(CompareService);
   protected readonly production = environment.production;
   private autoOpenedReportKey = '';
+  private panelPage: string | undefined;
 
   // Inputs
+  readonly active = input(true);
   public readonly beforeContent = input<htmlProcessingResult | undefined>();
   public readonly afterContent = input<htmlProcessingResult | undefined>();
 
@@ -42,16 +46,27 @@ export class CompareProblemsComponent {
 
   constructor() {
     effect(() => {
+      if (!this.active()) {
+        this.panelPage = undefined;
+        this.autoOpenedReportKey = '';
+        return;
+      }
       const html = (this.afterContent() ?? this.beforeContent())?.html ?? '';
       const pagePath = this.compareService.selectedPage();
+      if (this.panelPage !== pagePath) {
+        this.panelPage = pagePath;
+        this.activePanels = this.activePanels.filter((key) => key !== 'components');
+      }
       const alertReport = html && pagePath ? this.alertService.getRetainedAnalysis(html, pagePath) : null;
       const doormatReport = html && pagePath ? this.doormatAnalysisService.getRetainedAnalysis(html, pagePath) : null;
-      if (!alertReport && !doormatReport) {
+      const headingReport = html && pagePath ? this.headingAnalysis.getReport(pagePath) : null;
+      if (!alertReport && !doormatReport && !headingReport) {
         this.autoOpenedReportKey = '';
         return;
       }
 
-      const reportKey = `${pagePath}\u0000${alertReport?.analyzedAt ?? ''}\u0000${doormatReport?.analyzedAt ?? ''}`;
+      const headingKey = headingReport?.ai?.analyzedAt ?? headingReport?.analyzedHtmlHash;
+      const reportKey = [pagePath, alertReport?.analyzedAt, doormatReport?.analyzedAt, headingKey].join('\u0000');
       if (reportKey === this.autoOpenedReportKey) return;
       this.autoOpenedReportKey = reportKey;
       this.openPanel('components');

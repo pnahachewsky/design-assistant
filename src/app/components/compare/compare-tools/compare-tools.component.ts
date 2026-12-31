@@ -39,7 +39,10 @@ export class CompareToolsComponent {
   private readonly staleCancelButton = viewChild<ElementRef<HTMLButtonElement>>('staleCancelButton');
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.compareAiService.dismissStaleDoormatWarning());
+    inject(DestroyRef).onDestroy(() => {
+      this.compareAiService.dismissStaleDoormatWarning();
+      this.compareAiService.dismissStaleHeadingWarning();
+    });
     effect(() => {
       const originalHTML = this.compareService.originalHtml()?.html ?? '';
       const modifiedHTML = this.compareService.modifiedHtml()?.html ?? '';

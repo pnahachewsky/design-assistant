@@ -13,8 +13,9 @@ import { CompareService } from '../../views/tasks/compare-versions/compare-versi
 import { AlertRewriteOrchestratorService } from './compare-problems/design-components/alerts/alert-rewrite-orchestrator.service';
 import { AlertService } from './compare-problems/design-components/alerts/alert.service';
 import { DoormatAnalysisService } from './compare-problems/design-components/doormats/doormat-analysis.service';
-import { HeadingAnalysisService } from './compare-problems/design-components/headings/heading-analysis.service';
 import { DoormatRewriteOrchestratorService } from './compare-problems/design-components/doormats/doormat-rewrite-orchestrator.service';
+import { HeadingAnalysisService } from './compare-problems/design-components/headings/heading-analysis.service';
+import { HeadingRewriteService } from './compare-problems/design-components/headings/heading-rewrite.service';
 
 import { getPromptTaskText } from '../../common/prompts/_prompt.util';
 import { hashString } from '../../utilities/html/hash.util';
@@ -45,6 +46,27 @@ export class CompareAiService {
   private readonly alertRewriteOrchestrator = inject(AlertRewriteOrchestratorService);
   private readonly doormatAnalysis = inject(DoormatAnalysisService);
   private readonly headingAnalysis = inject(HeadingAnalysisService);
+  private readonly headingRewrite = inject(HeadingRewriteService);
+  private readonly staleHeadingRequest = signal<{ path: string; html: string } | null>(null);
+  public readonly staleHeadingWarning = this.staleHeadingRequest.asReadonly();
+
+  public dismissStaleHeadingWarning(): void {
+    this.staleHeadingRequest.set(null);
+  }
+
+  public async refreshHeadingRewrite() {
+    const request = this.staleHeadingRequest();
+    this.dismissStaleHeadingWarning();
+    if (
+      !request ||
+      request.path !== this.compareService.selectedPage() ||
+      this.compareService.selectedPrompt() !== 'Headings' ||
+      this.compareService.hasChanges() ||
+      this.compareService.modifiedHtml()?.html !== request.html
+    )
+      return;
+    await this.sendToAI(undefined, true);
+  }
   private readonly doormatRewriteOrchestrator = inject(DoormatRewriteOrchestratorService);
 
   public readonly userDefinedPrompt = signal<string>('');
@@ -70,7 +92,7 @@ export class CompareAiService {
     await this.sendToAI(sameDrafts ? choice : undefined);
   }
 
-  public async sendToAI(staleChoice?: StaleDoormatChoice) {
+  public async sendToAI(staleChoice?: StaleDoormatChoice, refreshHeadings = false) {
     //Snapshot of current before & after version
     const initialBefore = this.compareService.originalHtml();
     const initialAfter = this.compareService.modifiedHtml();
@@ -79,7 +101,7 @@ export class CompareAiService {
     //Set AI job cache
     const pagePath = this.compareService.selectedPage();
     const previousStatus = this.projectCache.getAiJobStatus(pagePath);
-    if (!pagePath || previousStatus === 'pending' || this.staleDoormatWarning()) return;
+    if (!pagePath || previousStatus === 'pending' || this.staleDoormatWarning() || this.staleHeadingWarning()) return;
     const promptKey = this.compareService.selectedPrompt();
     if (promptKey === 'Doormats' && this.projectCache.getPageEdit(pagePath)?.doormatReviewSourceHash) {
       this.messageService.add({ severity: 'warn', summary: this.translate.instant('doormatRewrite.finishReview') });
@@ -133,19 +155,51 @@ export class CompareAiService {
           ({ response, frozenDoormatIndexes, unchangedDoormatIndexes } = single);
           if (response !== initialAfter.html) doormatReviewSourceHash = hashString(initialAfter.html);
         }
-      } else {
+      } else if (promptKey === 'Headings') {
         const model = this.compareService.selectedModel();
-        if (promptKey === 'Headings') {
-          const projectId = this.projectState.getProject().id;
-          await this.headingAnalysis.analyze(pagePath, initialAfter.html, model);
-          if (this.projectState.getProject().id !== projectId) return;
-          const draft = this.projectCache.getPageEdit(pagePath)?.modifiedHtml;
-          if (draft && draft.html !== initialAfter.html) {
-            this.restoreJobStatus(pagePath, previousStatus);
-            return;
-          }
+        const projectId = this.projectState.getProject().id;
+        const html = initialAfter.html;
+        const existing = this.headingAnalysis.getReport(pagePath);
+        if (!refreshHeadings && existing && existing.analyzedHtmlHash !== hashString(html)) {
+          this.restoreJobStatus(pagePath, previousStatus);
+          this.staleHeadingRequest.set({ path: pagePath, html });
+          return;
         }
-        response = await this.openRouterService.getTextFromAI(prompt, JSON.stringify(initialAfter.html), model); // note: this can take up to 5 min
+        await this.headingAnalysis.analyze(pagePath, html, model, refreshHeadings);
+        if (this.projectState.getProject().id !== projectId) return;
+        const report = this.headingAnalysis.getReport(pagePath);
+        const current = () => {
+          if (this.projectState.getProject().id !== projectId) return false;
+          const draft = this.projectCache.getPageEdit(pagePath)?.modifiedHtml;
+          const active = this.compareService.selectedPage() === pagePath;
+          return (
+            (!draft || draft.html === html) &&
+            (!active || (!this.compareService.hasChanges() && this.compareService.modifiedHtml()?.html === html)) &&
+            this.headingAnalysis.getReport(pagePath) === report
+          );
+        };
+        const cancel = (key: string) => {
+          if (this.projectState.getProject().id !== projectId) return;
+          this.restoreJobStatus(pagePath, previousStatus);
+          this.messageService.add({ severity: 'info', summary: this.translate.instant(key) });
+        };
+        if (!report || !current()) return cancel('headingRewrite.changed');
+        if (!report.findings.some((f) => f.include !== false)) return cancel(report.findings.length ? 'headingRewrite.noneSelected' : 'headingRewrite.noFindings');
+        const result = await this.headingRewrite.rewrite(pagePath, html, report, model, current);
+        if (!result || !current()) return cancel('headingRewrite.changed');
+        if (result.failed || result.rejected || result.advisory) {
+          this.messageService.add({
+            severity: 'warn',
+            summary: this.translate.instant('headingRewrite.skipped', { failed: result.failed, rejected: result.rejected, advisory: result.advisory }),
+            life: 10000,
+          });
+        }
+        if (result.html === html) return cancel('headingRewrite.noChanges');
+        if (result.scriptDependency) this.messageService.add({ severity: 'warn', summary: this.translate.instant('headingRewrite.scripts'), sticky: true });
+        if (result.navigationReview) this.messageService.add({ severity: 'warn', summary: this.translate.instant('headingRewrite.navigationReview'), sticky: true });
+        response = result.html;
+      } else {
+        response = await this.openRouterService.getTextFromAI(prompt, JSON.stringify(initialAfter.html), this.compareService.selectedModel());
       }
 
       // Cached versions (or snapshot if no cached version available)

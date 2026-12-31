@@ -86,6 +86,20 @@
   </ng-template>
 </p-dialog>
 
+<p-dialog
+  [header]="'headingRewrite.stale' | translate"
+  [modal]="true"
+  [style]="{ width: 'min(36rem, 95vw)' }"
+  [visible]="!!compareAiService.staleHeadingWarning()"
+  (visibleChange)="!$event && compareAiService.dismissStaleHeadingWarning()"
+>
+  <p>{{ 'headingRewrite.refreshDescription' | translate }}</p>
+  <ng-template #footer>
+    <p-button [label]="'common.cancel' | translate" (onClick)="compareAiService.dismissStaleHeadingWarning()" outlined severity="secondary" />
+    <p-button [label]="'doormatRewrite.stale.refresh' | translate" (onClick)="compareAiService.refreshHeadingRewrite()" />
+  </ng-template>
+</p-dialog>
+
 <!--DRAWER-->
 <p-drawer
   [header]="'compare.aiOptions._title' | translate"

@@ -50,6 +50,7 @@ export class DesignComponentsComponent {
   private readonly alertService = inject(AlertService);
   private readonly doormatService = inject(DoormatService);
   private readonly doormatAnalysisService = inject(DoormatAnalysisService);
+  readonly active = input(true);
   readonly beforeContent = input<htmlProcessingResult>();
   readonly afterContent = input<htmlProcessingResult>();
 
@@ -138,12 +139,17 @@ export class DesignComponentsComponent {
     };
   });
   private previouslyHadAlertIssues = false;
-  private autoExpandedReportKey = '';
-  private autoExpandedDoormatReportKey = '';
   private selectionSourceHtml = '';
   private doormatStateSourceKey = '';
 
   constructor() {
+    // Reset only on tab entry or page changes, never when a report finishes loading.
+    effect(() => {
+      if (!this.active()) return;
+      this.compareService.selectedPage();
+      this.expandedRows = {};
+    });
+
     effect(() => {
       const rows = this.rows();
       const sourceHtml = this.sourceHtml();
@@ -160,25 +166,7 @@ export class DesignComponentsComponent {
           isCurrent: cachedDoormats?.isCurrent ?? false,
         });
       }
-      if (cachedDoormats) {
-        const reportKey = `${pagePath}\u0000${cachedDoormats.analyzedAt}`;
-        if (rows.some((row) => row.id === 'doormats') && reportKey !== this.autoExpandedDoormatReportKey) {
-          this.autoExpandedDoormatReportKey = reportKey;
-          this.expandedRows = { ...this.expandedRows, doormats: true };
-        }
-      } else {
-        this.autoExpandedDoormatReportKey = '';
-      }
       const cachedAnalysis = sourceHtml && pagePath ? this.alertService.getRetainedAnalysis(sourceHtml, pagePath) : null;
-      if (cachedAnalysis) {
-        const reportKey = `${pagePath}\u0000${cachedAnalysis.analyzedAt}`;
-        if (rows.some((row) => row.id === 'alerts') && reportKey !== this.autoExpandedReportKey) {
-          this.autoExpandedReportKey = reportKey;
-          this.expandedRows = { ...this.expandedRows, alerts: true };
-        }
-      } else {
-        this.autoExpandedReportKey = '';
-      }
       const categories = computeAlertCategories(cachedAnalysis?.issues ?? []);
       this.alertState.set({
         categories,

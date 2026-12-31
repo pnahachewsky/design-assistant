@@ -16,6 +16,7 @@ import { ProblemsPromptKey } from '../../../../../common/prompts/_prompt.enum';
 
 import { ProblemPrompts } from '../../../../../common/prompts/problems.prompts';
 import { headingBatches, headingOutline, mergeHeadingFindings, parseHeadingFindings } from './heading-ai';
+import { HeadingUsage } from './heading-usage';
 import { analyzeHeadings } from './heading-analysis';
 
 const maxConcurrentBatches = 3;
@@ -76,6 +77,7 @@ export class HeadingAnalysisService {
     const { sections, ...local } = analyzeHeadings(html);
     const report: HeadingIssuesReport = { ...local, analyzedHtmlHash: hashString(html) };
     const batches = headingBatches(sections);
+    const usage = new HeadingUsage();
     const results: HeadingIssuesReport['findings'][] = [];
     const models = new Set<string>();
     let failed = 0;
@@ -98,8 +100,11 @@ export class HeadingAnalysisService {
           sections: batch,
         };
         // Use the precomposed path to avoid logging the full prompt for every batch.
-        const messages = this.prompts.composeMessages(ProblemPrompts[ProblemsPromptKey.HeadingIssues], JSON.stringify(input));
+        const payload = JSON.stringify(input);
+        const messages = this.prompts.composeMessages(ProblemPrompts[ProblemsPromptKey.HeadingIssues], payload);
+        usage.request(payload, messages[0].content);
         const response = await this.router.sendMessages(messages, model, 0, 'paid', 'heading-analysis');
+        usage.response(response);
         consecutiveRequestFailures = 0;
         const choice = response.choices?.[0];
         if (!choice || (choice.finish_reason && choice.finish_reason !== 'stop')) throw new Error(`Incomplete heading analysis: ${choice?.finish_reason ?? 'no choice'}`);
@@ -134,6 +139,7 @@ export class HeadingAnalysisService {
     };
     updateProgress();
     await Promise.all(Array.from({ length: Math.min(maxConcurrentBatches, batches.length) }, worker));
+    usage.log('analysis', model, batches.length);
     if (key !== this.key(path)) return;
     // Count unscheduled work once, after all in-flight requests have settled.
     failed += batches.length - next;
